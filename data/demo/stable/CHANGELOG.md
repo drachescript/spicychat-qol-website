@@ -1,3 +1,40 @@
+## 0.3.10
+- Fixed Speed Research Export stopping when native history pages contain more messages than requested; retains all returned rows within bounded response limits.
+- Improved Speed Research Export recovery with bounded history-page retries, unresolved-history checkpoints, safer ZIP verification recovery, and detailed privacy-safe diagnostics.
+- Increased Speed archive parts to up to 500 conversations (with byte and ZIP entry limits), while retaining per-conversation local checkpoints.
+- Fixed hidden Rulebook cards leaving empty spaces in Explore by collapsing their full grid cells.
+- Fixed the Token Optimizer button overlapping native Markdown editor text by keeping it outside the layered editor field.
+- Added native Android retained-tab lifecycle coordination, foreground-only maintenance, bounded generation and Chat Export activity, and safer shared-storage restoration.
+- Fixed Your Stats imports for conversations spread across multiple Research Export ZIP parts, with missing-chunk checks and account verification for newly identified exports.
+- Improved Research Export Resume so an interrupted export can reuse its saved conversation list instead of repeating discovery.
+- Speed mode now saves downloaded messages before building ZIP parts, so interrupted batches do not need to download completed conversations again.
+- Protected Research Export and active idle-scanning tabs from QoL's inactive-tab cleanup, low-memory protection and duplicate-tab closing.
+- Your Stats idle scanning now gives Research Export priority and resumes on later idle checks.
+- Bulk Dislike now skips bots without native rating controls instead of counting them as failed ratings. They can be checked again later.
+
+## 0.3.9
+- Added a messages-only Speed mode for Research Export. Export every chat without downloading Memories, character definitions or linked books; unfinished exports can resume independently of normal backups.
+- Fixed reply version navigation overlapping when chats have large numbers of generated replies. Uses native first/last buttons when available.
+- Updated Persona quick switching and detection for SpicyChat’s new Playing as button. Persona groups, favorites, notes and sorting are available in the updated Persona picker when Persona Organizer is enabled.
+- Added the currently visible Persona to JSON chat exports without changing older message speaker names.
+- Improved feature-release and premium popup dismissal by clicking the native X, including the “Want More Control?” upgrade prompt.
+- Added a readable Research Export copy for private GitHub backups. Keep your normal backups encrypted while separately saving chat research as readable files.
+- The generation counter now stays hidden until you reach 90% of your known message limit or SpicyChat reports a restriction. Enable the detailed counter in Settings to keep it visible all the time.
+- Improved Research Export speed and recovery, especially when exporting in a background tab or resuming a saved export.
+- Improved Research Export progress information and reduced unnecessary repeated downloads of saved character and Lorebook data.
+- Fixed a character-data issue when sending saved Research Export data to GitHub.
+- Clarified that the recent-bot export count is a maximum, not a requirement.
+- Improved Firefox compatibility for Chat Export and Bulk Research Export, and made the page-loading fallback easier to find when full chat retrieval fails.
+- Fixed the Firefox popup sizing and horizontal scrolling. Chrome keeps its existing layout.
+- Improved compatibility with SpicyChat's native PNG character card importer.
+- Added Copy and Export buttons to Group Chat headers and improved Group Chat profile links.
+- Added visible Group Chat profile exports with member information. Chat exports preserve observed speaker names and identify unknown group speakers rather than guessing.
+- Improved linked-device loading and error messages in Account & Sync. Failed device requests no longer look like an empty account.
+- Improved the generation counter when switching accounts or using multiple tabs, including temporary storage errors.
+- Improved My Creations filtering and sorting, including restoring the original card order.
+- Improved card filtering and reduced unnecessary work when changing pages or disabling features.
+- Improved diagnostics for Research Export, generation tracking and performance testing.
+
 ## 0.3.8
 - Expanded retained-history character diversity and conversation-depth statistics; added observed Rulebook attachment operations without inferring activation or item counts.
 - Clarified Token Optimizer native versus estimated counts, title exclusion and model-dependent context; strengthened protected-text review and removed an unverified shared Lorebook budget assertion.
