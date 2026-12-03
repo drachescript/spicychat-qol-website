@@ -268,6 +268,13 @@
 <button id="duplicateTabCheckNow" type="button">Check duplicate tabs now</button>
 </div>
 <p class="hint" id="duplicateTabStatus">No duplicate-tab check recorded yet.</p>
+</section><section class="card" id="protectedConversationsCard">
+<h2>Protected conversations</h2>
+<p class="hint">Keep specific saved conversations safe from QoL tab cleanup, discarding and closing. Manual browser tab closing still works.</p>
+<label for="protectedConversationList">Conversation URLs or conversation UUIDs (one per line)</label>
+<textarea id="protectedConversationList" rows="5" spellcheck="false" placeholder="Paste a saved chat URL or conversation UUID"></textarea>
+<div class="button-row"><button id="saveProtectedConversations" type="button" disabled>Save protected conversations</button><button id="reloadProtectedConversations" type="button">Reload list</button></div>
+<p class="hint" id="protectedConversationStatus" role="status">Loading saved protection preferences…</p>
 </section><section class="card" id="tabCleanupDiagnosticCard">
 <h2>Tab cleanup &amp; session analysis</h2>
 <p class="hint">See what's open, group similar tabs and save a session before cleaning up. Scanning is manual; it uses saved bot info first and only opens one helper tab when needed.</p>
@@ -1349,7 +1356,7 @@ Testing" spellcheck="false"></textarea></label>
 </div>
 <div class="sub-card ds-lorebook-settings">
 <strong>Lorebook backups &amp; JSON import</strong>
-<p class="hint">Download a Lorebook as JSON, create a private copy, or import entries into an existing Lorebook. Nothing is published automatically.</p>
+<p class="hint">Download a Lorebook as JSON, create a private copy, or import entries into an existing Lorebook. Accepts QoL backups and plain Lorebook JSON with name, description and entries. Files without a cover pause for picture selection unless a backup can use the enabled placeholder. Nothing is published automatically.</p>
 <fieldset class="ds-lorebook-settings-group"><legend>Backup tools</legend>
 <label class="row"><input id="lorebookBackupToolsEnabled" type="checkbox"/><span>Show Lorebook download, import and history controls</span></label>
 <label class="row"><input id="lorebookBackupsEnabled" type="checkbox"/><span>Save a local backup when viewing or editing a Lorebook</span></label>
@@ -1526,6 +1533,7 @@ Testing" spellcheck="false"></textarea></label>
 <label class="row"><input id="expandLongCardDescriptions" type="checkbox"/><span>Show full bot descriptions on cards (no hover)</span></label>
 <label class="row"><input id="showCardGreetingTokenInfo" type="checkbox"/><span>Show token counts on bot cards</span></label>
 <label class="row"><input id="showExactMessageCounts" type="checkbox"/><span>Show exact message counts on bot cards</span></label>
+<label class="row"><input id="showBotRatingScores" type="checkbox"/><span>Show bot rating scores (public index; not a verified vote percentage)</span></label>
 <label class="row"><input id="showBotCreationDates" type="checkbox"/><span>Show bot creation dates on bot cards and profiles</span></label>
 <label class="row"><input id="showNewBotBadge" type="checkbox"/><span>Mark bots created in the last 7 days as New (when a real date is available)</span></label>
 <label class="row"><input id="expandBotNamesOnHover" type="checkbox"/><span>Expand cut-off bot names horizontally on hover / tap</span></label>
@@ -1541,8 +1549,8 @@ Testing" spellcheck="false"></textarea></label>
 <p class="hint">Uses SpicyChat's existing “definition visible” marker on loaded cards. Does not request private definitions or scan bot profiles. Also available in Narrow by Features. Unknown markers are left visible.</p>
 <label class="row"><input id="showLorebookFilters" type="checkbox"/><span>Add Lorebook filter/sort tools to bot listings (including Has Lorebook search)</span></label>
 <label class="row"><input id="showRulebookFilters" type="checkbox"/><span>Add Rulebook Has / confirmed No / Unknown filter to My Creations (no profile requests)</span></label>
-<label class="row"><input id="lorebookUnknownSafeFilter" type="checkbox"/><span>Separate unknown Lorebook status from confirmed No Lorebook when filtering</span></label>
-<p class="hint">Unknown means the loaded card does not prove whether a Lorebook is attached. Private/public visibility is not inferred from missing icons or denied API requests.</p>
+<label class="row"><input id="lorebookUnknownSafeFilter" type="checkbox"/><span>Separate unknown Lorebook status from confirmed No Lorebook in general listing filters</span></label>
+<p class="hint">Unknown means the loaded card does not prove whether a Lorebook is attached. My Creations and Creation Audit always distinguish confirmed absence from unknown. Private/public visibility is not inferred from missing icons or denied API requests.</p>
 <p class="hint">Exact message counts use public listing results without extra requests. Token counts load only for visible cards and are approximate (~). Lorebook tools add filters, sorting and a Needs Lorebook shortcut on My Creations.</p>
 <label>
           Hidden card mode
@@ -2356,6 +2364,6 @@ step sister" spellcheck="false"></textarea></label>
 <script type="application/x-dsq-lazy-feature-panel" src="settings/feature-panels/rulebook-diagnostics.js"></script>
 <script type="application/x-dsq-lazy-feature-panel" src="settings/feature-panels/story-reading-layout.js"></script>
 <script type="application/x-dsq-lazy-feature-panel" src="settings/feature-panels/chat-list.js"></script>
-<script src="settings/options-runtime-state.js"></script><script src="settings/options-feature-presets.js"></script><script src="settings/options-bot-metadata.js"></script><script src="settings/options-saved-managers-state.js"></script><script src="settings/options-chat-bubble-config.js"></script><script src="settings/options-backup-schema.js"></script><script src="settings/options-ui-config.js"></script><script src="settings/options-preference-tools.js"></script><script src="options.js"></script><script src="settings/report-links-card.js"></script><script src="settings/options-guidance.js"></script><script src="background/bot-status-storage-cleanup.js"></script><script src="shared/storage-metrics.js"></script>
+<script src="settings/options-runtime-state.js"></script><script src="settings/options-feature-presets.js"></script><script src="settings/options-bot-metadata.js"></script><script src="settings/options-saved-managers-state.js"></script><script src="settings/options-chat-bubble-config.js"></script><script src="settings/options-backup-schema.js"></script><script src="settings/options-ui-config.js"></script><script src="settings/options-preference-tools.js"></script><script src="shared/protected-conversations.js"></script><script src="settings/options-protected-conversations.js"></script><script src="options.js"></script><script src="settings/report-links-card.js"></script><script src="settings/options-guidance.js"></script><script src="background/bot-status-storage-cleanup.js"></script><script src="shared/storage-metrics.js"></script>
 </body>
 </html>

@@ -1,3 +1,43 @@
+## 0.3.12
+- Added shortcuts to manage your creations in SCT or save public resources as references, without sharing your SpicyChat login.
+- Added private star ratings and written reviews for bots, Lorebooks and Rulebooks, separate from public scores and native votes.
+- Save Lorebooks and Rulebooks for Later and organize them with personal folders, tags and notes.
+- Added personal review statistics, preference suggestions and individual conversation statuses in Your Stats. Recovered chats with user messages are marked as played.
+- Added Quick Bot Preview to inspect public bot details and greetings without starting a chat.
+- Improved compatibility with SC Creators so QoL card actions stay separate from its overlay.
+- Added an option to show bot tags at the start of a chat again.
+- Added an option to display group-chat bot choices across multiple rows instead of scrolling sideways.
+- Fixed ad hiding sometimes removing the group-chat bot selector and chat introduction.
+- Added bot rating scores to cards, including My Creations, when available. Scores are shown as reported by SpicyChat, not as vote percentages.
+- Added rating score sorting and filters in My Creations, plus locally recorded rating changes in Your Stats.
+- Fixed Create and My Creations opening incorrectly from the mini sidebar, with smoother transitions.
+- Fixed clipped mini-sidebar shortcuts and badges; Your Stats and Later now use icons when collapsed.
+- Made hidden sidebar and top-bar items stay hidden when the website refreshes its interface.
+- Improved performance when browsing large bot lists, using Bot Organizer, filtering creators and displaying tag aliases.
+- Reduced unnecessary work in long chats, animated images, composer shortcuts and draft recovery.
+- Reduced unnecessary background checks, especially in inactive tabs and on Android.
+- Fixed interrupted card filtering so it can resume safely after switching tabs.
+- Improved troubleshooting information for chat loading, tab cleanup, Persona backups, Creation Audit and Lorebook imports.
+- Improved Speed Export troubleshooting so important ZIP verification and completion events are sent without waiting for routine diagnostic batches.
+
+## 0.3.11
+- Improved Persona backup attachment readiness checks to allow native Rulebooks and Lorebooks to finish loading; retain unresolved conflicts and unknown UUIDs.
+- Added a direct folder button on conversation cards to add or remove local folder assignments without entering bulk selection.
+- Fixed Creation Audit and My Creations Lorebook filters reporting unchecked attachments as missing; distinguish confirmed attachments, confirmed none and unknown, and reuse manual profile checks.
+- Improved plain Lorebook JSON merge review directly on Entries without requiring a cover or detour through Details.
+- Improved language filtering for explicit language labels such as [FR] in bot descriptions and refreshed cached decisions when language evidence changes.
+- Added a Chat top bar setting to hide the native Playing as Persona section while preserving Persona detection and switching.
+- Improved Research Export mode-preserving resume, discovery scheduling and privacy-safe archive finalization diagnostics.
+- Fixed retained Android shared-state restoration after confirmed storage deletions, including merged Persona storage; denied or stale reads preserve cached data.
+- Aligned Speed Research Export archive size limits with normal exports, keeping per-conversation checkpoints without unnecessary ZIP fragmentation.
+- Fixed Persona backup editor loading and avatar fallback, preserved 2,000-character Highlights, and recorded separate Lorebook and Rulebook attachment evidence with timestamps and integrity hashes.
+- Improved generation reconciliation to preserve interrupted network observations and native-history confirmations, resolve matching pending records without double-counting, and avoid assigning later subscription tiers to unknown attempts.
+- Added network-confirmed, history-recovered, interrupted and unknown-tier generation evidence breakdowns to Your Stats.
+- Improved Research Export performance diagnostics with phase-scoped pacing and native read timing, and fixed cancellation cleanup for archive workers still starting.
+- Added persistent protected conversations to prevent QoL tab cleanup, discarding and closing without pinning tabs.
+- Improved plain Lorebook JSON import compatibility with entry-limit validation and a cover selection step for files without a picture.
+- Automatically load more native conversation cards when folder or chat filters leave fewer than 25 matches visible, with bounded pagination and stop controls.
+
 ## 0.3.10
 - Fixed Speed Research Export stopping when native history pages contain more messages than requested; retains all returned rows within bounded response limits.
 - Improved Speed Research Export recovery with bounded history-page retries, unresolved-history checkpoints, safer ZIP verification recovery, and detailed privacy-safe diagnostics.
