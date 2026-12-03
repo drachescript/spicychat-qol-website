@@ -1,10 +1,10 @@
 {
   "schema": "sqol-experimental-modules/v1",
-  "version": "0.3.2",
+  "version": "0.3.12",
   "repository": "drachescript/spicychat-qol-extension",
-  "commit": "2563d8d9c8adffbb695dba77e8a8238d543403ab",
-  "tree": "48e85b106190e38c1c9e0f2079457610fdbe09d2",
+  "commit": "1671b6050125f31ddc185454e3604babca4cdb40",
+  "tree": "bf514523082b8c5d37906802741ae37830ca200c",
   "browser": "chrome",
   "status": "experimental-unvalidated",
-  "warning": "Custom Lite v0.3.2 remains experimental. 141 selectable features, all OFF by default. Includes the redesigned sidebar and creation chooser, opt-in Creator Tools integration and separate Inspector recording consent, Android navigation and memory improvements, improved generation usage tracking, Bot Status queue cleanup, Lorebook import and backup recovery, and Memory Manager improvements. Existing Custom recipes and saved data are preserved. Independent browser feature combinations still require testing. Inspector recording requires compatible Chromium extensions; automated publishing remains disabled."
+  "warning": "Custom Lite v0.3.12 remains experimental. 141 selectable features, all OFF by default. Includes updated sidebar and chat controls, protected conversations, Your Stats and generation tracking, research and Lorebook export recovery, Android retained-tab improvements, private reviews, optional SCT resource shortcuts and Quick Bot Preview. New controls stay with their existing feature owners; Your Stats is a shared dashboard with opt-in scanning. Existing Custom recipes and saved data are preserved. Independent browser feature combinations still require testing. Automated publishing remains disabled."
 }

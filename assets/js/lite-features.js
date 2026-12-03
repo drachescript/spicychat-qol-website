@@ -12,7 +12,7 @@ const EXCLUDED=new Set(['.gitignore','README.md','SECURITY.md','PERMISSIONS.md',
 const SRC_DIRS=new Set(['content','background','settings','shared','popup','icons']);
 const SOURCE_FILES=new Set(['background.js','background-entry.js','options.js','options.html',
   'options.css','options-overhaul.css','popup.html','popup.js','content.css',
-  'platform-capabilities.css','CHANGELOG.md','LICENSE','THIRD-PARTY-NOTICES.md']);
+  'platform-capabilities.css','your-stats.html','your-stats.css','your-stats.js','CHANGELOG.md','LICENSE','THIRD-PARTY-NOTICES.md']);
 const el={
   list:document.querySelector('[data-features-list]'),
   status:document.querySelector('[data-features-status]'),
@@ -366,9 +366,9 @@ function pruneSafeBackground(source,active){
   // The SCT gate is shared: runtime-message, alarm and storage routing call it even in minimal builds.
   // Keep the gate, but omit the opt-in factory when Creator Tools is not selected.
   const sharedGate='background/sct-inspector-gate.js';
-  if(calls.length!==conditionalFiles.length+3)throw Error('Background worker import layout has changed.');
+  if(calls.length!==conditionalFiles.length+4)throw Error('Background worker import layout has changed.');
   const paths=call=>[...call[1].matchAll(/(["'])([^"']+\.js)\1/g)].map(m=>m[2]);
-  const middle=calls.slice(1,-1);
+  const middle=calls.slice(1,-2);
   const gates=middle.filter(call=>paths(call).includes(sharedGate));
   if(gates.length!==1||gates[0][0]!=='importScripts("'+sharedGate+'");'||
      middle.indexOf(gates[0])!==middle.length-2||
@@ -376,9 +376,13 @@ function pruneSafeBackground(source,active){
     throw Error('Shared SCT gate import order changed.');
   const initial=paths(calls[0]), optional=middle.filter(call=>call!==gates[0]).flatMap(paths), events=paths(calls.at(-1));
   if(initial.length<20||new Set(initial).size!==initial.length||
-     initial[0]!=='background/feature-build-profile.js'||
+     initial[0]!=='shared/protected-conversations.js'||
+     initial[1]!=='background/feature-build-profile.js'||
      !initial.includes('background.js'))
     throw Error('Background setup script order changed.');
+  const stats=paths(calls.at(-2));
+  const expectedStats=['shared/your-stats-details.js','shared/your-stats-storage.js','shared/your-stats-research-import.js','shared/your-stats-scan.js','background/features/background-idle-scan.js','shared/your-stats-actions.js','background/features/background-stats-actions.js'];
+  if(JSON.stringify(stats)!==JSON.stringify(expectedStats))throw Error('Shared Your Stats background imports changed.');
   if(events[0]!=='background/events/runtime-messages.js'||
      events.at(-1)!=='background/background-events.js'||
      new Set(events).size!==events.length)

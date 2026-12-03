@@ -32,7 +32,7 @@ vm.runInNewContext(code,context,{filename:"lite-features.js",timeout:10000});
 
 (async()=>{
   await test.ready;
-  assert(test.count()>=141,"Expected v0.3.2 individually named feature contracts");
+  assert(test.count()>=141,"Expected v0.3.12 individually named feature contracts");
   assert(test.sections().includes("Blocking"));
   assert(test.sections().includes("Filtering"));
   test.choose(["bot-blocking"]);
@@ -715,5 +715,15 @@ vm.runInNewContext(code,context,{filename:"lite-features.js",timeout:10000});
   test.choose([]);
   console.log("PASS: Stage 16 community themes and creator optimizer package independently");
 
+  // v0.3.12 shared dashboard and explicit optional feature ownership.
+  test.choose([]);
+  const statsPlan=test.plan(),statsManifest=test.manifest();
+  for(const file of ["your-stats.html","your-stats.css","your-stats.js","content/your-stats-native.js","shared/protected-conversations.js","shared/your-stats-storage.js","background/features/background-idle-scan.js","background/features/background-stats-actions.js"])
+    assert(statsPlan.chosen.has(file),"Missing shared Stats asset: "+file);
+  assert(statsManifest.web_accessible_resources.some(row=>(row.resources||[]).includes("your-stats.html")));
+  assert(test.pruneBackground(originalWorker).includes("background/features/background-stats-actions.js"));
+  assert(!test.pruneBackground(originalWorker).includes("background/features/background-sct-inspector.js"));
+  assert.equal(test.recipe().selectedFeatures.length,0);
+  console.log("PASS: v0.3.12 shared Stats imports and zero-selection package");
   console.log("Verified v"+data.version+" with "+test.count()+" real feature contracts");
 })().catch(err=>{console.error(err);process.exitCode=1;});

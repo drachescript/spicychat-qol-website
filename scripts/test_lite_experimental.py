@@ -44,7 +44,7 @@ def main():
     release = json.loads(RELEASE.read_text(encoding='utf-8'))
     assert release['schema'] == 'sqol-experimental-modules/v1'
     assert release['status'] == 'experimental-unvalidated'
-    assert release['version'] == '0.3.2'
+    assert release['version'] == '0.3.12'
     assert release['repository'] == 'drachescript/spicychat-qol-extension'
     assert len(release['commit']) == len(release['tree']) == 40
     assert SCRIPT.is_file() and PAGE.is_file()
@@ -247,6 +247,20 @@ def main():
     assert 'content/ooc.js' in selected_combined
     assert 'content/bot-backup.js' in selected_combined
     assert 'content/styles/ooc.css' in all_css
+    assert {'your-stats.html', 'your-stats.css', 'your-stats.js',
+            'content/your-stats-native.js', 'shared/protected-conversations.js',
+            'background/features/background-idle-scan.js',
+            'background/features/background-stats-actions.js'} <= sources
+    assert 'content/your-stats-native.js' in catalog['sharedRuntimeScripts']
+    for fid, keys in {
+        'daily-message-limit': ['dailyMessageLimitShowDetailed'],
+        'auto-voice': ['quickPanelShowAutoVoice'],
+        'chat-tags': ['wrapGroupChatPicker', 'showChatTags'],
+        'chat-topbar': ['hideChatPlayingAsPersona'],
+        'card-workflow': ['showQuickBotPreview', 'showSctOwnedActions', 'showSctReferenceActions', 'enablePrivateReviews', 'scCreatorsCompatibility'],
+        'rulebook-public-qol': ['saveRulebooksEnabled', 'rulebookTrackHistory'],
+    }.items():
+        assert set(keys) <= set(owned[fid]['settingKeys']), fid
     assert 'background-entry.js' in sources
     assert 'options.html' in sources
     assert 'content/build-profile.js' in sources
