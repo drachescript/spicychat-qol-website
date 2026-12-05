@@ -4,7 +4,7 @@ Source for https://spicychatqol.drache.uk/.
 
 The public site is mostly static and reads current SpicyChat QoL information from the public GitHub repositories whenever possible. The Cloudflare Worker resolves the latest stable browser release, rolling `dev-build`, selected source files, and Android release metadata.
 
-Current public Android release: **v0.1.3**. Normal compatible QoL updates can update inside the app; a new APK is only required for Android-app changes.
+The current public Android version is resolved from the latest GitHub release. Normal compatible QoL updates can update inside the app; a new APK is only required for Android-app changes.
 
 Main projects:
 
@@ -23,3 +23,7 @@ See `AUTOMATION.md` for the release/manifest flow used by the site and `DEMO.md`
 - `/bot/` explains QoL Bot user installs, public commands, creator-follow DMs, and links back to the QoL Discord community.
 
 The interactive demo's real extension Settings source is automatically mirrored from the public extension repository by `.github/workflows/sync-demo-source.yml`, avoiding a runtime dependency on multiple raw-GitHub requests for every visitor.
+
+## Changelog and release documentation
+
+`/changelog/` reads `CHANGELOG.md` and `CHANGELOG-LEGACY.md` from the published Stable tag or Development main. Older combined files remain compatible. The existing demo sync also refreshes bundled release documentation and version metadata, and refuses to commit if numbered historical entries disappear. See `AUTOMATION.md` for the release review checklist.

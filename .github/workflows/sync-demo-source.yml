@@ -8,6 +8,9 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/sync-demo-source.yml'
+      - 'scripts/sync-release-fallbacks.cjs'
+      - 'scripts/test_changelog.cjs'
+      - 'assets/js/changelog.js'
 
 permissions:
   contents: write
@@ -74,6 +77,9 @@ jobs:
             cp "$src/options.js" "$dst/options.js"
             cp "$src/manifest.json" "$dst/manifest.json"
             cp "$src/CHANGELOG.md" "$dst/CHANGELOG.md"
+            if [ -s "$src/CHANGELOG-LEGACY.md" ]; then
+              cp "$src/CHANGELOG-LEGACY.md" "$dst/CHANGELOG-LEGACY.md"
+            fi
 
             copy_reference() {
               file="$1"
@@ -130,12 +136,17 @@ jobs:
           printf '{\n  "source": "drachescript/spicychat-qol-extension",\n  "ref": "main",\n  "commit": "%s"\n}\n' \
             "$dev_sha" > "$dev_dir/source-meta.json"
 
+      - name: Test release parsing and sync public documentation
+        run: |
+          node site/scripts/test_changelog.cjs
+          node site/scripts/sync-release-fallbacks.cjs site extension-stable extension-dev "${{ steps.stable.outputs.tag }}"
+
       - name: Commit synchronized source when changed
         working-directory: site
         shell: bash
         run: |
           set -euo pipefail
-          git add data/demo/stable data/demo/dev-current
+          git add data/demo/stable data/demo/dev-current data/fallback data/site-config.json extension/manifest.json
           if git diff --cached --quiet; then
             echo "Demo source is already current."
             exit 0

@@ -1,7 +1,7 @@
 const EXTENSION_REPO = 'drachescript/spicychat-qol-extension';
 const ANDROID_REPO = 'drachescript/spicychat-qol-android';
-const STABLE_FALLBACK_TAG = 'v0.2.0';
-const STABLE_FALLBACK_VERSION = '0.2.0';
+const STABLE_FALLBACK_TAG = 'v0.3.15';
+const STABLE_FALLBACK_VERSION = '0.3.15';
 
 const PROJECTS = {
   stable: { repo: EXTENSION_REPO, ref: null }, // resolved from latest stable release
@@ -11,12 +11,12 @@ const PROJECTS = {
 
 const ALLOWED = {
   stable: new Set([
-    'README.md', 'features.md', 'CHANGELOG.md', 'manifest.json',
+    'README.md', 'features.md', 'CHANGELOG.md', 'CHANGELOG-LEGACY.md', 'manifest.json',
     'feature-registry.js', 'THIRD-PARTY-NOTICES.md', 'RELEASE_NOTES.md',
     'PRIVACY.md', 'PERMISSIONS.md', 'options.html', 'options.css', 'options.js'
   ]),
   dev: new Set([
-    'README.md', 'features.md', 'CHANGELOG.md', 'manifest.json',
+    'README.md', 'features.md', 'CHANGELOG.md', 'CHANGELOG-LEGACY.md', 'manifest.json',
     'feature-registry.js', 'THIRD-PARTY-NOTICES.md', 'RELEASE_NOTES.md',
     'PRIVACY.md', 'PERMISSIONS.md', 'options.html', 'options.css', 'options.js'
   ]),

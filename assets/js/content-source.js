@@ -35,7 +35,21 @@ window.SQOLSource = (() => {
     throw new Error(`Unknown project: ${project}`);
   }
 
+  // Pin both changelog halves to the same tag; never mix Stable with main.
+  async function textAtRef(project, file, ref, fallback = null) {
+    try {
+      const url = 'https://raw.githubusercontent.com/drachescript/spicychat-qol-extension/' + encodeURIComponent(ref) + '/' + file;
+      const r = await fetchWithTimeout(url, { cache: 'no-cache' }, 7000);
+      if (r.ok) return { text: await r.text(), source: 'live-github', project, file };
+    } catch (_) {}
+    if (!fallback) throw new Error('Source unavailable: ' + file);
+    const r = await fetchWithTimeout(fallback, { cache: 'no-cache' }, 4000);
+    if (!r.ok) throw new Error('Fallback unavailable: ' + file);
+    return { text: await r.text(), source: 'fallback', project, file };
+  }
+
   async function text(project, file, fallback = null) {
+    if (project === 'stable') return textAtRef(project, file, (await stableLatest()).tagName, fallback);
     const c = await config();
     const rawBase = await baseFor(c, project);
 
@@ -68,7 +82,7 @@ window.SQOLSource = (() => {
         const r = await fetchWithTimeout('/api/distribution/stable', { cache: 'no-store' }, 3000);
         if (r.ok) {
           const data = await r.json();
-          if (data.version) return { ...data, source: data.fallback ? 'fallback' : 'live-worker' };
+          if (data.version && !data.fallback) return { ...data, source: 'live-worker' };
         }
       } catch (_) {}
       try {
@@ -246,5 +260,5 @@ window.SQOLSource = (() => {
     };
   }
 
-  return { config, text, json, stableLatest, developmentLatest, androidLatest, extensionManifest };
+  return { config, text, textAtRef, json, stableLatest, developmentLatest, androidLatest, extensionManifest };
 })();

@@ -183,36 +183,7 @@
     }
   }
 
-  if (document.querySelector('[data-changelog-content]')) {
-    const host = document.querySelector('[data-changelog-content]');
-    const modes = Array.from(document.querySelectorAll('[data-changelog-mode]'));
-    const sourceCache = new Map();
-    async function showExtensionChangelog(project) {
-      host.innerHTML = '<div class="loading-card">Loading GitHub release notes…</div>';
-      modes.forEach(button => {
-        const active = button.dataset.changelogMode === project;
-        button.classList.toggle('active', active);
-        button.setAttribute('aria-pressed', String(active));
-      });
-      try {
-        let r = sourceCache.get(project);
-        if (!r) {
-          r = await SQOLSource.text(project, 'CHANGELOG.md', `/data/fallback/${project === 'stable' ? 'stable' : 'dev'}/CHANGELOG.md`);
-          sourceCache.set(project, r);
-        }
-        setSource('changelog', r.source, project === 'stable' ? 'Stable release changelog' : 'Development changelog');
-        renderReleases(host, r.text);
-        const q = document.querySelector('[data-changelog-search]')?.value.trim().toLowerCase() || '';
-        host.querySelectorAll('.release').forEach(el => el.classList.toggle('hidden', !!q && !el.textContent.toLowerCase().includes(q)));
-      } catch (_) {
-        host.innerHTML = '<div class="loading-card">Could not load the extension changelog. Check the GitHub repository for current notes.</div>';
-        const state = document.querySelector('[data-source-state="changelog"]');
-        if (state) { state.textContent = 'Release notes unavailable'; state.className = 'source-state fallback'; }
-      }
-    }
-    modes.forEach(button => button.addEventListener('click', () => showExtensionChangelog(button.dataset.changelogMode)));
-    await showExtensionChangelog('stable');
-  }
+  if (document.querySelector('[data-changelog-content]')) await SQOLChangelog.mount(document.querySelector('[data-changelog-content]'));
 
   if (document.querySelector('[data-android-readme]')) {
     try {
@@ -231,7 +202,7 @@
   }
 
   const search = document.querySelector('[data-changelog-search]');
-  if (search) search.addEventListener('input', () => {
+  if (search && !document.querySelector('[data-changelog-content]')) search.addEventListener('input', () => {
     const q = search.value.trim().toLowerCase();
     document.querySelectorAll('.release').forEach(el => el.classList.toggle('hidden', q && !el.textContent.toLowerCase().includes(q)));
   });
@@ -264,14 +235,16 @@
     applySourceState(document.querySelector('[data-source-state="stable-features"]'), stableSrc.source, `Stable v${stable.version || cfg.stableVersion}`);
     applySourceState(document.querySelector('[data-source-state="dev-features"]'), devSrc.source, 'Development main');
 
-    const stableSections = currentFeatureSections(SQOLMarkdown.sections(stableSrc.text).sections, false);
-    const allDevSections = SQOLMarkdown.sections(devSrc.text).sections;
+    const stableParsed = SQOLMarkdown.sections(stableSrc.text);
+    const stableSections = currentFeatureSections(stableParsed.sections, false);
+    const devParsed = SQOLMarkdown.sections(devSrc.text);
+    const allDevSections = devParsed.sections;
     const planned = allDevSections.filter(s => /planned|roadmap|future/i.test(s.title));
     const devCurrent = currentFeatureSections(allDevSections, false);
 
     host.innerHTML = `
-      <div class="feature-pane" data-feature-pane="stable">${renderFeatureSet(stableSections, 'stable')}</div>
-      <div class="feature-pane" data-feature-pane="dev" hidden>${renderFeatureSet(devCurrent, 'dev')}</div>
+      <div class="feature-pane" data-feature-pane="stable">${renderFeatureIntro(stableParsed.intro)}${renderFeatureSet(stableSections, 'stable')}</div>
+      <div class="feature-pane" data-feature-pane="dev" hidden>${renderFeatureIntro(devParsed.intro)}${renderFeatureSet(devCurrent, 'dev')}</div>
       <div class="feature-pane" data-feature-pane="planned" hidden>${renderFeatureSet(planned, 'planned')}</div>`;
 
     document.querySelectorAll('[data-feature-mode]').forEach(button => button.addEventListener('click', () => {
@@ -279,6 +252,13 @@
       document.querySelectorAll('[data-feature-mode]').forEach(b => b.classList.toggle('active', b === button));
       host.querySelectorAll('[data-feature-pane]').forEach(p => p.hidden = p.dataset.featurePane !== mode);
     }));
+  }
+
+  function renderFeatureIntro(intro) {
+    // Keep the upstream caveats, but avoid repeating a stale version number
+    // from the introductory guide (the channel badge uses the actual tag).
+    const lines = intro.split('\n').filter(line => !/^#\s/.test(line) && !/^A guide to the features available in/i.test(line));
+    return lines.join('\n').trim() ? '<article class="plain-card">'+SQOLMarkdown.render(lines.join('\n'))+'</article>' : '';
   }
 
   function currentFeatureSections(sections) {

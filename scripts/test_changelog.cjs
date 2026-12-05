@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict');
+const {parse,merge,isArchive,matches,key}=require('../assets/js/changelog.js');
+const current=parse('## 0.3.16\nIntro\n### Added\n- Persona rules\n### Fixed\n- Search\n## 0.3.15\n- existing');
+const legacy=parse('## 0.2.99\n- Old tools\n## Older 0.1.x development history\n- Beginnings');
+assert.equal(current[0].categories.length,2);
+assert.equal(current[0].lines[0],'Intro');
+assert(matches(current[0],'SEARCH'));
+assert(!matches(current[1],'SEARCH'));
+assert.equal(legacy.every(isArchive),true);
+assert.deepEqual(merge([current[1],current[0]],legacy).map(x=>x.title),['0.3.16','0.3.15','0.2.99','Older 0.1.x development history']);
+assert.equal(merge(current,[...current,...legacy]).length,4);
+assert.equal(key(parse('## v0.3.01')[0]),'0.3.1');
+assert.equal(parse('## 0.3.16\n~~~\n## not a release\n~~~\n### Fixed\n- item').length,1);
+console.log('Changelog parser, category, search, sort, archive and deduplication tests passed.');
