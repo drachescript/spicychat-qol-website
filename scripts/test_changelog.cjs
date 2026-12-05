@@ -10,5 +10,6 @@ assert.equal(legacy.every(isArchive),true);
 assert.deepEqual(merge([current[1],current[0]],legacy).map(x=>x.title),['0.3.16','0.3.15','0.2.99','Older 0.1.x development history']);
 assert.equal(merge(current,[...current,...legacy]).length,4);
 assert.equal(key(parse('## v0.3.01')[0]),'0.3.1');
+assert.equal(merge(parse('## 0.2.27 hotfix\n- hotfix\n## 0.2.27\n- release'),parse('## 0.2.27\n- duplicate')).length,2);
 assert.equal(parse('## 0.3.16\n~~~\n## not a release\n~~~\n### Fixed\n- item').length,1);
 console.log('Changelog parser, category, search, sort, archive and deduplication tests passed.');

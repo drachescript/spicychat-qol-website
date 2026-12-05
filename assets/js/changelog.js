@@ -18,7 +18,13 @@ function version(title){const m=title.match(/^\s*\[?v?(\d+(?:\.\d+){1,})\b/i);re
 
 function isArchive(row){const v=version(row.title);return !v||v[0]===0&&v[1]<3;}
 
-function key(row){const v=version(row.title);return v?v.join("."):row.title.toLowerCase().trim();}
+function key(row){
+ const v=version(row.title);
+ if(!v)return row.title.toLowerCase().trim();
+ // A hotfix or other distinctly titled entry can share a numeric version.
+ const suffix=row.title.replace(/^\s*\[?v?\d+(?:\.\d+){1,}\]?/i,"").trim().toLowerCase().replace(/\s+/g," ");
+ return v.join(".")+(suffix?" "+suffix:"");
+}
 
 function merge(current,archive){const map=new Map();for(const r of [...current,...archive])if(!map.has(key(r)))map.set(key(r),r);return [...map.values()].sort((a,b)=>{const av=version(a.title),bv=version(b.title);if(!av||!bv)return av?-1:bv?1:0;for(let i=0;i<Math.max(av.length,bv.length);i++){const d=(bv[i]||0)-(av[i]||0);if(d)return d;}return 0;});}
 
@@ -53,7 +59,7 @@ if(typeof window!=="undefined")window.SQOLChangelog={...model,mount(host){
   }
   function createDetails(row){
     const el=document.createElement('details');el.className='release';
-    el.id='release-'+(version(row.title)?.join('-')||row.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
+    el.id='release-'+key(row).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
     const summary=document.createElement('summary');summary.textContent=row.title;el.append(summary);
     const body=document.createElement('div');body.className='release-body';
     body.innerHTML=SQOLMarkdown.render(row.lines.join('\n'));

@@ -28,7 +28,7 @@ for(const [name,source] of [['stable',stable],['dev',dev]]){
   }
   const all=[...mainRows,...parse(legacy)];
   const keys=new Set(all.filter(r=>version(r.title)).map(key));
-  if(name==='stable'&&!keys.has(tag.slice(1)))throw Error('Stable changelog does not contain the published tag');
+  if(name==='stable'&&!all.some(r=>version(r.title)?.join('.')===tag.slice(1)))throw Error('Stable changelog does not contain the published tag');
   const previous=['CHANGELOG.md','CHANGELOG-LEGACY.md'].flatMap(file=>{
     const p=path.join(fallback,name,file);return fs.existsSync(p)?parse(read(p)):[];
   });
