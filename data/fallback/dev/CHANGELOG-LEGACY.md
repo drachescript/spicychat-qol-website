@@ -16,6 +16,7 @@
 - Made Settings section navigation lighter by skipping unchanged recent-section updates and unnecessary pin refreshes.
 - Added collapsible excluded tags, included-tag priority and search for loaded tags in the native tag filter.
 
+
 ## 0.2.98
 - Removed Later card buttons from My Creations, including after navigation.
 - Made Saved Bots & Lists load recovery managers only when needed and reuse saved-copy and deleted-recovery indexes.
@@ -33,6 +34,7 @@
 - Reduced repeat queue reads and checkpoint bookkeeping during large Bot Status scans.
 - Avoided rewriting unrelated Settings during blocked-membership recovery.
 
+
 ## 0.2.97
 - Added a separate floating long-chat controls toggle: hiding the bar keeps older-message folding enabled; re-enable it to reveal older messages.
 - Coalesced overlapping read-only Bot Status queue/Settings refreshes without caching completed queue snapshots.
@@ -49,6 +51,7 @@
 - Kept lightweight diagnostics available through the working runtime listener, including on paused tabs.
 - Allowed early auth and metadata bridges to recover from temporary extension-script load failures.
 - Preserved v0.2.96 route-specific performance diagnostics and existing listing optimizations.
+
 
 ## 0.2.96
 - Improved lightweight diagnostic listener registration recovery when a browser bridge appears after core startup.
@@ -72,6 +75,7 @@
 - Improved Archive preset loading compatibility across supported browsers and Android WebView.
 - Reduced leftover Later-button references after long browsing sessions.
 
+
 ## 0.2.95
 - Fixed Android QoL sometimes loading the website without starting its features.
 - Fixed some bot cards appearing out of order after listings refreshed.
@@ -80,12 +84,14 @@
 - Made Saved Bots Hub paging, search and selection faster on large collections.
 - Reduced unnecessary work when finding bot cards and browsing saved lists.
 
+
 ## 0.2.94
 - Made Saved Bots Hub search and sorting faster on large lists.
 - Reduced delays when opening, filtering, and selecting saved bots.
 - Made Blocked and Opened history cleanup faster with large collections.
 - Reduced repeated archive and chat-link lookups during Bot Status scans.
 - Improved startup error detection when QoL does not finish loading.
+
 
 ## 0.2.93
 - Improved GitHub Backup reliability when uploaded files take time to appear.
@@ -97,6 +103,7 @@
 - Fixed Settings Health Check reporting unopened controls as missing.
 - Improved Settings search and Saved Recovery cleanup.
 
+
 ## 0.2.92
 - Added a Report Link Collector for saving bot links from card pictures.
 - Added Copy all and Clear list in the extension popup.
@@ -106,6 +113,7 @@
 - Improved Settings search, pinned sections, and saved-value loading.
 - Improved Orion Browser and iOS extension compatibility.
 - Fixed tools getting stuck after a failed load or page change.
+
 
 ## 0.2.91
 - Made full bot descriptions appear faster on cards.
@@ -120,6 +128,7 @@
 - Improved Less Like and More Like helper reliability.
 - Reduced unnecessary Settings and saved-bot refresh work.
 
+
 ## 0.2.90
 - Fixed Bot Organizer controls showing on Story Mode pages.
 - Improved persona limit detection for different subscriptions.
@@ -128,6 +137,7 @@
 - Made large Research Export uploads more responsive.
 - Reduced Settings startup work by loading more tools only when needed.
 - Improved the Features catalogue, bot listings, and long-chat performance.
+
 
 ## 0.2.89
 - Improved RP Format Repair for long greetings and mixed dialogue.
@@ -140,6 +150,7 @@
 - Reduced unnecessary card scans, Settings work, and idle activity.
 - Improved Memory Manager and creator-tool responsiveness.
 
+
 ## 0.2.88
 - Added GitHub Backup with account sign-in, encryption, and recovery options.
 - Added safer backup snapshots and selective restore across devices.
@@ -149,6 +160,7 @@
 - Fixed Later navigation and filters not saving correctly.
 - Improved Memory import, RP Format Repair, and chat performance.
 - Improved Inspector diagnostics and duplicate-event handling.
+
 
 ## 0.2.87
 - Improved Later buttons and performance on large bot listings.
@@ -160,6 +172,7 @@
 - Fixed mobile chat headers, reply controls, and Memory imports.
 - Improved Inspector timing reports and native banner dismissal.
 
+
 ## 0.2.86
 - Improved Research Export speed, progress, and recovery from incomplete downloads.
 - Fixed missing character metadata in saved backups.
@@ -167,6 +180,7 @@
 - Made more creator, chat, and Lorebook tools load only when needed.
 - Made Diagnostics and Support load only when opened.
 - Added Archive Community Themes and customizable block exceptions.
+
 
 ## 0.2.85
 - Improved startup speed by loading more features when needed.
@@ -178,12 +192,14 @@
 - Fixed Tab Cleanup Settings failing to open.
 - Improved Bot Status, Favorites, and Dislike helper performance.
 
+
 ## 0.2.84
 - Kept SpicyChat's native chat header visible while typing by default, with an independent option to restore native hiding.
 - Added an option to hide SpicyChat's new * / quote formatting shortcut beside Send, without hiding Send or the + menu.
 - Added more selective, balanced Context Keeper continuity capture
 - Added matching chat background opacity for user messages while keeping their original bubble color.
 - Added cloud sync storage estimates and clearer Blocked/Later sync status, including local and cloud list counts.
+
 
 ## 0.2.83
 - Added a one-line roleplay quality OOC command as the default preset.
@@ -195,6 +211,7 @@
 - Fixed Copy and Edit buttons opening the wrong menu or not responding, and restored original Markdown when copying messages.
 - Fixed Select bots on Android Home, Recommendations, and Favorites, and removed the duplicate mobile filters button.
 
+
 ## 0.2.82
 - Fixed Favorites cards being pushed off-screen on some Android devices, while keeping the filters accessible.
 - Improved performance when blocking bots or browsing large lists of chatbot cards.
@@ -205,11 +222,13 @@
 - Fixed custom chat backgrounds disappearing with certain SpicyChat themes.
 - Restored access to the three-dot menu while editing a message.
 
+
 ## 0.2.81
 - Fixed RP Format Repair buttons appearing in the wrong place.
 - Fixed message bookmark stars missing from newer chat layouts.
 - Fixed Copy/Edit controls disappearing after SpicyChat updates a message.
 - Prevented RP Format Repair from hiding messages it couldn't safely format.
+
 
 ## 0.2.80
 - Fixed Quick Edit failing to open and restored the normal message menu when it can't.
@@ -223,10 +242,12 @@
 - Fixed a Settings startup issue that could prevent some tools from loading.
 - Added visible Rulebook updates to chat exports.
 
+
 ## 0.2.79
 - Fixed Settings search on Android not scrolling to the selected option.
 - Improved Android Settings responsiveness.
 - Added automatic cloud sync checks every 6, 12, or 24 hours.
+
 
 ## 0.2.78
 - Fixed message Copy removing original Markdown formatting.
@@ -235,6 +256,7 @@
 - Improved detection of missing files that could prevent QoL from starting.
 - Updated Memory Manager tools to recognize SpicyChat's newer layout and avoid making changes when the layout isn't supported.
 - Updated Copy, Edit, and Report buttons for SpicyChat's newer message menu.
+
 
 ## 0.2.77
 - Updated Memory Manager selection, copy, pinning, imports, exports, and deletion for SpicyChat's new layout.
@@ -246,6 +268,7 @@
 - Fixed Copy/Edit shortcuts moving into the chat header instead of staying on their messages.
 - Added a bookmark report to help find missing saved bookmarks.
 
+
 ## 0.2.76
 - Improved performance while browsing cards and long chats.
 - Improved promo-banner hiding on Home, Chats, Rulebooks, and Lorebooks.
@@ -253,15 +276,18 @@
 - Improved Settings and background performance.
 - Fixed some Android chat typing and cursor-position problems.
 
+
 ## 0.2.75
 - Fixed saved support history and clearing history in the Android app.
 - Improved Android support downloads and saved report history.
+
 
 ## 0.2.74
 - Improved performance while browsing bots and Rulebooks.
 - Fixed bot names with possessive endings being missed by blocked-word rules.
 - Fixed Select bots highlighting pieces of a card instead of selecting the bot.
 - Improved Bot Status scan information.
+
 
 ## 0.2.73
 - Improved chat performance on Android without hiding messages.
@@ -272,6 +298,7 @@
 - Added a guided backup for moving your own bots and Lorebooks to another account.
 - Fixed chat bubble styles changing when timestamps or generation details appear.
 - Added extra protection against chats appearing blank.
+
 
 ## 0.2.72
 - Extended the language filter to public Lorebooks and Rulebooks.
@@ -286,12 +313,14 @@
 - Added New badges for recently created bots.
 - Improved compatibility with S.AI Toolkit.
 
+
 ## 0.2.71
 - Improved performance in Rulebooks, long chats, Settings, and saved-bot lists.
 - Improved support reports when SpicyChat tabs don't respond.
 - Fixed long delays during Bulk Dislike runs.
 - Improved Bulk Dislike progress information.
 - Made Settings search easier to use, with individual feature results and clearer descriptions.
+
 
 ## 0.2.70
 - Improved Android support downloads and reduced stalls when collecting reports.
@@ -300,15 +329,18 @@
 - Added image links to chat exports when available.
 - Fixed missing generation details in newer chat layouts.
 
+
 ## 0.2.69
 - Added pinned conversations to the top of Chats, including older conversations.
 - Made Settings descriptions shorter and clarified the difference between bot folders and chat folders.
 - Added local Rulebook blocking by words, creators, and Rulebook IDs.
 
+
 ## 0.2.68
 - Added free, on-device greeting translation, with a Google Translate fallback.
 - Improved automatic detection of the Persona limit, with a manual choice when needed.
 - Added a way to review and remove pending Bot Status checks outside the current scan.
+
 
 ## 0.2.67
 - Added a Persona counter and account-limit indicator.
@@ -320,12 +352,14 @@
 - Improved Lorebook moderation warnings.
 - Improved Dislike detection, confirmations, and Bulk Dislike error handling.
 
+
 ## 0.2.66
 - Added More Like This to chatbot cards.
 - Improved performance reports for Favorites, chats, and creator backups.
 - Fixed Lorebook imports stopping too early or duplicating existing entries.
 - Fixed Later appearing in the sidebar when it shouldn't.
 - Added a message-limit notice and estimated reset countdown.
+
 
 ## 0.2.65
 - Added a full Later page with search, folders, sorting, filters, and pagination.
@@ -341,6 +375,7 @@
 - Added mobile sync choices for Blocked and Later bots.
 - Fixed unfinished Bot Status scans and improved large Lorebook backups.
 
+
 ## 0.2.64
 - Expanded Chat Continuation with Memory Manager exports and Lorebook drafts.
 - Added a chat word censor with custom replacements, reveal controls, and chat-specific choices.
@@ -349,6 +384,7 @@
 - Fixed duplicate entries when importing large Lorebooks.
 - Fixed Memory Manager tools not appearing when first opened.
 - Added Default and Compact Memory Manager views.
+
 
 ## 0.2.63
 - Added a Public Personality filter for chatbot discovery.
@@ -360,6 +396,7 @@
 - Fixed sidebar link controls after a SpicyChat update.
 - Improved large Lorebook backups and imports.
 
+
 ## 0.2.62
 - Improved experimental chat-history navigation and reading.
 - Added phone sync shortcuts for Blocked bots.
@@ -369,12 +406,14 @@
 - Improved Bulk Dislike reliability and progress tracking.
 - Made Context Keeper save confirmations clearer.
 
+
 ## 0.2.61
 - Reduced performance-monitoring overhead and unnecessary work in chats and listings.
 - Improved responsiveness while typing, scrolling, editing, and receiving replies.
 - Improved Android support reports and chat-list loading.
 - Fixed Dislike using the wrong feedback action.
 - Improved reliability of Bulk Less Like when a rating fails or can't be confirmed.
+
 
 ## 0.2.60
 - Expanded Lorebook imports to include full private copies with names, descriptions, tags, covers, and entries.
@@ -383,11 +422,13 @@
 - Fixed newly imported Lorebooks stopping partway through their entries.
 - Added safer backup and recovery checks for private Lorebooks and chat records.
 
+
 ## 0.2.59
 - Improved chat performance on Android while scrolling, typing, or receiving replies.
 - Reduced unnecessary background work and listing checks.
 - Fixed a startup issue involving Context Keeper and Memory Manager.
 - Improved support report downloads and history.
+
 
 ## 0.2.58
 - Improved support history downloads, storage, and cleanup.
@@ -403,6 +444,7 @@
 - Added safer review and restoration of older local Lorebook entries.
 - Reduced unnecessary work while typing and editing long chats.
 
+
 ## 0.2.57
 - Improved chat performance and reduced unnecessary updates on mobile.
 - Added recent-message keyword matching and adjustable OOC context limits.
@@ -413,6 +455,7 @@
 - Added a private Archive for storing and recovering approved conversation details.
 - Added tools to review Archive changes and transfer approved details into private Lorebooks.
 - Improved message controls and feedback tracking in long chats.
+
 
 ## 0.2.56
 - Improved First/Last reply buttons and jumping to a specific generated reply.
@@ -426,6 +469,7 @@
 - Improved chat performance while sending and generating replies.
 - Added clearer support information and performance diagnostics.
 
+
 ## 0.2.55
 - Improved Lorebook backups and protected complete copies from being replaced by incomplete ones.
 - Improved saved bot cards with pictures, names, and descriptions.
@@ -434,12 +478,14 @@
 - Improved Settings loading and support reports.
 - Improved recovery reports for chats that briefly disappear.
 
+
 ## 0.2.54
 - Added a Performance Troubleshooter to help find features slowing down a page.
 - Improved Context Keeper suggestions, story continuity, and conflicting-fact reviews.
 - Improved support reports for blank chats and Android downloads.
 - Reduced unnecessary work in chats and Settings.
 - Fixed OOC chat controls and moved the compact chat button to a clearer QoL label.
+
 
 ## 0.2.53
 - Maximum Performance now manages related performance settings together.
@@ -449,6 +495,7 @@
 - Improved Custom Lite builds and feature selection.
 - Added local Lorebook drafts from chat messages and Memories.
 - Added Model Quick Access shortcuts and Previously Chatted labels on bot cards.
+
 
 ## 0.2.52
 - Fixed several Firefox, Settings, and creator-tool compatibility problems.
@@ -464,6 +511,7 @@
 - Added per-chat Scene Notes and a reviewable Apply & Save action for your own bots.
 - Improved Custom Lite builds and independent feature controls.
 
+
 ## 0.2.51
 - Added Enter-to-search and better results in chat History search.
 - Added a Custom Pictures section with separate chat character and Persona pictures.
@@ -474,12 +522,14 @@
 - Added manual message search and indexing to Chat Index.
 - Added a Lorebook keyword preview for testing which entries would match chat text.
 
+
 ## 0.2.50
 - Improved Bot Status counters and checks for unknown or unavailable bots.
 - Improved Bulk Dislike and Less Like results and recovery.
 - Improved Lorebook backup and export reliability.
 - Added bot import to the Create and Edit pages, including Character Cards and ZIP backups.
 - Added safety checkpoints when importing into an existing bot.
+
 
 ## 0.2.49
 - Added a Rulebook troubleshooting log and improved mobile Rulebook layouts.
@@ -489,6 +539,7 @@
 - Added an Active options page to quickly find and change enabled features.
 - Improved the Rulebook and creator tools on smaller screens.
 
+
 ## 0.2.48
 - Improved Settings search so it shows features instead of repeated individual settings.
 - Fixed blocked bots reappearing when SpicyChat refreshes their cards.
@@ -496,12 +547,14 @@
 - Improved chatbot discovery history and Bot Status checks.
 - Improved custom chat backgrounds, including clearing and restoring individual backgrounds.
 
+
 ## 0.2.47
 - Fixed mobile Home and Search results being pushed off-screen by the filter panel.
 - Made Bot Organizer easier to use on mobile.
 - Removed the duplicate Has Lorebook filter when SpicyChat already provides one.
 - Added Rulebook information to chat exports.
 - Added a Rulebook filter to My Creations.
+
 
 ## 0.2.46
 - Improved recognition of new Rulebook and Lorebook features.
@@ -511,6 +564,7 @@
 - Added manual cleanup for old blocked-bot records, with a preview before removal.
 - Improved long Bot Status scans so they can resume after an interruption.
 - Improved full chat-list imports so they can continue where they stopped.
+
 
 ## 0.2.45
 - Fixed blocked words sometimes missing bot names or incorrectly hiding matching cards.
@@ -522,11 +576,13 @@
 - Added favorite stars for individual conversations.
 - Added more choices for bot blocking and device-specific cloud sync.
 
+
 ## 0.2.44
 - Fixed automatic Chrome and Firefox builds missing some release files.
 - Fixed the Mini Panel returning after it was turned off.
 - Fixed Settings not opening when an update was missing files.
 - Improved Persona picker performance.
+
 
 ## 0.2.43
 - Fixed release packages missing required extension files.
@@ -537,6 +593,7 @@
 - Added Memory Vault to save, review, and restore memories removed from active chats.
 - Fixed My Personas moving to the wrong place in the sidebar.
 
+
 ## 0.2.42
 - Added more translation services and per-chat translation choices.
 - Added background galleries and separate picture settings for each chat.
@@ -546,6 +603,7 @@
 - Fixed mobile editing controls and the message box layout.
 - Improved performance for inactive tabs and busy chats.
 
+
 ## 0.2.41
 - Improved Bot Status counts and checks for bots outside regular scans.
 - Made longer Bot Status scans save progress so they can resume.
@@ -553,12 +611,14 @@
 - Added folders and sorting choices to Favorites.
 - Added Has, None, and Unknown Lorebook filters for bot discovery.
 
+
 ## 0.2.40
 - Added adjustable Bot Status scan limits, speeds, and progress estimates.
 - Improved Bot Status counts and cleanup of unavailable bot records.
 - Added safer backup checks before removing saved data.
 - Added storage information and cleanup tools for duplicate backups.
 - Added the missing Ask Piper help shortcut.
+
 
 ## 0.2.39
 - Improved Edit Chatbot links so normal right-click and open-in-new-tab actions work.
@@ -569,9 +629,11 @@
 - Added personal tag rules, improved Settings organization, and Edit buttons for My Chatbots.
 - Fixed message controls disappearing after chat updates.
 
+
 ## 0.2.38
 - Kept private bot and Lorebook editors out of automatic content scans.
 - Added Edit and favorite-creator buttons to My Chatbot cards.
+
 
 ## 0.2.37
 - Added early Rulebook support for accounts with access to the feature.
@@ -580,6 +642,7 @@
 - Fixed chat colors changing around quoted dialogue.
 - Fixed the keyword Clear button moving out of place.
 
+
 ## 0.2.36
 - Added bulk backups for My Chatbots and Lorebooks.
 - Added Edit shortcuts for your own Lorebooks.
@@ -587,11 +650,13 @@
 - Improved bot and Lorebook backup completeness.
 - Added creation dates and moved backup controls to a more convenient place.
 
+
 ## 0.2.35
 - Added automatic blocking for bots with matching words in their names or descriptions.
 - Fixed QoL controls sometimes stopping after an extension update.
 - Improved OOC button recovery without automatically reloading the page.
 - Improved support reports when saved-data counts aren't available.
+
 
 ## 0.2.34
 - Fixed Context Keeper buttons disappearing from messages.
@@ -599,12 +664,14 @@
 - Added safer cleanup for unavailable blocked bots while preserving their block status.
 - Added easier private Lorebook downloads and imports.
 
+
 ## 0.2.33
 - Fixed Context Keeper controls disappearing after message updates.
 - Restored separate Auto-AFK timers for each tab.
 - Improved recovery after extension updates.
 - Fixed some JSON and text backups not downloading.
 - Fixed OOC controls getting stuck when SpicyChat temporarily disables them.
+
 
 ## 0.2.32
 - Improved support and performance reports for long sessions.
@@ -614,6 +681,7 @@
 - Fixed the OOC button disappearing when the Image button is hidden.
 - Improved Settings speed with large saved collections.
 
+
 ## 0.2.31
 - Fixed slow or failed loading in Saved Bot Copies and Recovery.
 - Fixed missing bot pictures and improved animated image handling.
@@ -621,6 +689,7 @@
 - Added local Archive exports for public Lorebooks.
 - Added blocking for public Lorebooks by words, tags, creators, and IDs.
 - Fixed empty spaces on filtered Lorebook pages.
+
 
 ## 0.2.30
 - Fixed a startup problem that could stop QoL loading in Chrome.
@@ -630,6 +699,7 @@
 - Improved chat performance and protection for very long conversations.
 - Improved performance when many SpicyChat tabs are open.
 
+
 ## 0.2.29
 - Fixed Less Like and improved bulk feedback reliability.
 - Reduced slowdowns on creator profiles and editors.
@@ -638,6 +708,7 @@
 - Added Enter-key behavior choices for chat messages.
 - Improved Settings performance, saved data, and background tab handling.
 - Improved Bot Status cards for bots sharing the same name.
+
 
 ## 0.2.28
 - Fixed listing page numbers disappearing after updates.
@@ -649,11 +720,13 @@
 - Added shorter Auto-AFK choices and better long-chat protection.
 - Fixed missing message quick-action buttons.
 
+
 ## 0.2.27 hotfix
 - Fixed Settings sometimes failing to open.
 - Fixed Copy/Edit and other message actions disappearing.
 - Fixed OOC and chat shortcuts overlapping.
 - Improved support reports and long-chat performance.
+
 
 ## 0.2.27
 - Stopped QoL from automatically refreshing the page during severe chat lag.
@@ -661,17 +734,20 @@
 - Kept important background checks working when inactive tabs are paused.
 - Improved long Bot Status scan reliability.
 
+
 ## 0.2.26
 - Improved names and history for saved bots.
 - Added Less Like This after blocking a bot.
 - Improved performance in very large chats and Settings lists.
 - Added more Account Sync choices and safer first-time device linking.
 
+
 ## 0.2.25
 - Improved Android support and clearer device compatibility information in Settings.
 - Added QoL Account & Sync for linking devices and syncing settings.
 - Improved cloud sync so only changed settings need to be transferred.
 - Improved performance protection for very large chats.
+
 
 ## 0.2.24
 - Fixed the stacked chat layout and alignment of the message box.
@@ -680,12 +756,14 @@
 - Added a manual chat performance refresh that protects unfinished drafts.
 - Improved performance while SpicyChat loads or generates replies.
 
+
 ## 0.2.23
 - Improved Bot Status counts, scan progress, and cleanup safety.
 - Improved Bulk Less Like speed, retries, and progress information.
 - Fixed the Export button being too wide on profiles.
 - Fixed stacked messages not lining up.
 - Hid the Mini Panel when it has no controls to show.
+
 
 ## 0.2.22
 - Fixed recurring freezes when the Persona picker is open.
@@ -695,12 +773,14 @@
 - Fixed the changelog not loading in the Android app.
 - Fixed small Android message-edit boxes.
 
+
 ## 0.2.21
 - Added a way to contribute saved public bot information to the SpicyChat Archive.
 - Added Archive uploads for Bot Status records, including compressed exports.
 - Added a Refresh stale bots action with adjustable age and speed choices.
 - Improved safety checks before treating bots as unavailable.
 - Improved long Bot Status scans.
+
 
 ## 0.2.20
 - Fixed Bot Status scans starting slowly or getting stuck.
@@ -709,6 +789,7 @@
 - Improved Load all chats progress and refresh speed.
 - Reduced conflicts between long-running chat imports, rating jobs, and Bot Status scans.
 
+
 ## 0.2.19
 - Added a stacked chat layout.
 - Improved Less Like speed, progress, and cleanup of unavailable bots.
@@ -716,9 +797,11 @@
 - Added a recovery view for deleted and unavailable bots.
 - Improved My Creations descriptions and saved-data cleanup.
 
+
 ## 0.2.18
 - Fixed Chat Export failing to include older messages in long chats.
 - Improved Chat Export errors when older chat history isn't available.
+
 
 ## 0.2.17
 - Fixed Chat Export buttons disappearing and exports missing older messages.
@@ -728,6 +811,7 @@
 - Added controls for showing full bot names and jumping to listing pages.
 - Improved Android message editing and Quick Dislike reliability.
 
+
 ## 0.2.16
 - Fixed Bot Organizer controls overlapping bot names and descriptions.
 - Improved saved folder backups and sorting.
@@ -735,9 +819,11 @@
 - Added a page-number box for chatbot listings.
 - Improved listing performance and bot creation dates.
 
+
 ## 0.2.15
 - Fixed bot names disappearing on Android when Bot Organizer is enabled.
 - Improved Android detection in support reports.
+
 
 ## 0.2.14
 - Improved Quick Dislike reliability and protection against duplicate ratings.
@@ -748,6 +834,7 @@
 - Made Settings, backups, and Help easier to use.
 - Improved performance on listings and chat pages.
 
+
 ## 0.2.13
 - Improved Listing Refill filtering and paging.
 - Improved Language Filter and blocked-word matching.
@@ -757,6 +844,7 @@
 - Added new Context Keeper cleanup and category choices.
 - Improved Settings and performance.
 
+
 ## 0.2.11
 - Added support for SpicyChat beta features.
 - Added tools for preparing Chrome and Firefox builds.
@@ -765,6 +853,7 @@
 - Added a Hard no-control + formatting OOC preset.
 - Improved typing controls, package sizes, and Bulk Dislike reliability.
 
+
 ## 0.2.1
 - Added sorting and filtering inside the chat Persona picker.
 - Fixed missing model choices on mobile.
@@ -772,6 +861,7 @@
 - Improved Listing Refill.
 - Added Bot Version History, with comparison, renaming, deletion, and restore.
 - Improved page performance.
+
 
 ## 0.2.0
 First major v0.2 release after the earlier v0.1 development versions.
@@ -782,6 +872,7 @@ First major v0.2 release after the earlier v0.1 development versions.
 - Added bot folders, Favorites tools, blocking, filters, and saved-bot management.
 - Added performance improvements, data backups, and better browser and Android support.
 
+
 ## Older 0.1.x development history
 The early development updates have been grouped together.
 
@@ -791,3 +882,4 @@ The early development updates have been grouped together.
 - Added Bot Status, creator backups, Lorebook tools, and recovery features.
 - Added chat search, bookmarks, export, quick actions, custom chat appearance, and Soundscapes.
 - Added performance improvements, Android and Firefox support, backup tools, and support reports.
+
