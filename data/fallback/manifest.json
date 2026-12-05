@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SpicyChat QoL",
-  "version": "0.3.15",
-  "version_name": "0.3.15",
-  "description": "Bundled website fallback manifest for the public v0.3.15 release."
+  "version": "0.3.16",
+  "version_name": "0.3.16",
+  "description": "Bundled website fallback manifest for the public v0.3.16 release."
 }

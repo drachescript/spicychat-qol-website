@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SpicyChat QoL",
-  "version": "0.3.15",
+  "version": "0.3.16",
   "description": "Configurable quality-of-life tools for SpicyChat: chat helpers, filters, saved lists, creator tools, backups, and UI cleanup.",
   "permissions": [
     "storage",
@@ -129,10 +129,7 @@
         "content/chat-format-compatibility.js",
         "content/auto-voice.js",
         "content/auto-images.js",
-        "content/creation-bulk-input.js",
-        "content/story-reading-layout.js",
         "content/message-options.js",
-        "content/chat-lorebook-suggestions.js",
         "content/chat-lorebook-recall.js",
         "content/private-lorebook-storage.js",
         "content/private-lorebook-auth.js",
@@ -322,7 +319,10 @@
         "content/text-replacements.js",
         "content/chat-list.js",
         "content/language-filter.js",
-        "content/card-workflow.js"
+        "content/card-workflow.js",
+        "content/story-reading-layout.js",
+        "content/creation-bulk-input.js",
+        "content/chat-lorebook-suggestions.js"
       ],
       "matches": [
         "https://spicychat.ai/*",
