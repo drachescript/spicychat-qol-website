@@ -30,4 +30,5 @@ jobs:
       - name: Verify individual feature package closure
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          DSQ_TEST_FULL_PACKAGE: '1'
         run: node scripts/test_lite_features.cjs

@@ -2,9 +2,9 @@
   "schema": "sqol-experimental-modules/v1",
   "version": "0.3.20",
   "repository": "drachescript/spicychat-qol-extension",
-  "commit": "4e52664903b176b7541f19d17f8e022bfac53f32",
-  "tree": "2f6cfd16402442e9a53729189fcd13ae9114f1d4",
+  "commit": "faf785d893f92f7e08c7ae161f942cd34346a0e9",
+  "tree": "8580863faec76441d2fc1165663555ebe732a144",
   "browser": "chrome",
   "status": "experimental-unvalidated",
-  "warning": "Custom Lite v0.3.20 remains experimental. 141 selectable features, all OFF by default. Includes upstream performance and reliability improvements, automatic Persona assignment, Continue Queue, automatic images, chat folder safeguards and improved generation evidence recovery. Daily Message Limit now owns its optional Stats action handlers. Existing Custom recipes and saved data are preserved. Independent browser feature combinations still require testing. Automated publishing remains disabled."
+  "warning": "Custom Lite v0.3.20: version-matched feature explanations, capability search, goal presets, dependency review and package preview. 141 selectable features, all unselected by default. Persona Backup now includes the Organizer reader and its Personas background-message dependency; the narrow-screen organizer includes its required toolbar. Existing recipes, settings and update preferences are preserved. Chrome/Brave experimental only; browser behavior remains unverified."
 }

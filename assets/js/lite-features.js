@@ -34,6 +34,10 @@ const el={
   all:document.querySelector('[data-features-all]'),
   none:document.querySelector('[data-features-none]'),
   recommended:document.querySelector('[data-features-recommended]'),
+  preset:document.querySelector('[data-features-preset]'),
+  review:document.querySelector('[data-features-review]'),
+  overview:document.querySelector('[data-features-overview]'),
+  support:document.querySelector('[data-features-support]'),
   export:document.querySelector('[data-features-export]'),
   share:document.querySelector('[data-features-share]'),
   copy:document.querySelector('[data-features-copy]'),
@@ -59,7 +63,7 @@ const CONDITIONAL_BACKGROUND_OWNERS=Object.freeze({
   'background/features/background-blocking-presets.js':'archive-blocking-presets',
   'background/features/background-sct-inspector.js':'creator-tools-integration'
 });
-let selected=new Set(),dirHandle=null,busy=false;
+let selected=new Set(),explicit=new Set(),dirHandle=null,busy=false,treeSizes=new Map(),overviewKey=null;
 let activeCategory='All',searchValue='',onlySelected=false;
 let importedUnknown=[],updateModes={default:'manual',overrides:{}};
 const safe=p=>typeof p==='string'&&/^[a-zA-Z0-9_.\/-]+$/.test(p)&&
@@ -68,6 +72,10 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 const allFeatures=()=>catalog?.features||[];
 const byId=id=>allFeatures().find(f=>f.id===id);
 const current=()=>allFeatures().filter(f=>selected.has(f.id)).map(f=>f.id);
+const explicitCurrent=()=>allFeatures().filter(f=>explicit.has(f.id)).map(f=>f.id);
+const automaticCurrent=()=>current().filter(id=>!explicit.has(id));
+const labels=ids=>ids.map(id=>byId(id)?.label||id).join(', ');
+const rootsRequiring=id=>explicitCurrent().filter(root=>root!==id&&closure([root]).has(id));
 function currentBundles(){
   const groups=new Set(['core']);
   for(const id of current()){const f=byId(id);if(f)groups.add(f.group);}
@@ -92,35 +100,86 @@ function closure(ids){
   for(const id of ids)visit(id);
   return ordered;
 }
+const PRESETS=Object.freeze({
+  'minimal-chat':{label:'Minimal Chat',ids:['ooc','composer-control','chat-search','message-options']},
+  'discovery':{label:'Discovery & Filtering',ids:['bot-blocking','language-filter','smart-filter-presets','cards','opened-chats','previously-chatted-indicator']},
+  'organization':{label:'Organization',ids:['chat-organizer','bot-organizer','favorite-bots','later-bots','persona-organizer','persona-full-backup']},
+  'continuity':{label:'Roleplay & Continuity',ids:['reply-instructions','context-keeper','story-day-tracker','rp-state-tracker','chat-lorebook-manager','chat-lorebook-recall']},
+  'creator':{label:'Creator Tools',ids:['bot-editor-snippets','bot-editor-actions','creation-audit','character-token-optimizer','bot-backup','lorebook-backup']},
+  'research':{label:'Statistics & Research',ids:['generation-metadata','model-quick-access','daily-message-limit','chat-export','bulk-chat-research']},
+  'performance':{label:'Performance',ids:['performance-mode','animation-control','core-message-cache']}
+});
+function presetIds(key){return (PRESETS[key]?.ids||[]).filter(id=>byId(id));}
 function persist(){
   try{localStorage.setItem(STORE,JSON.stringify({
-    schema:'sqol-custom-feature-recipe/v1',selectedFeatures:current(),updateModes,
+    schema:'sqol-custom-feature-recipe/v1',selectedFeatures:current(),explicitFeatures:explicitCurrent(),updateModes,
     importedUnknown
   }));}catch(e){console.warn('[QoL Custom] Could not save recipe',e);}
 }
+function closeReview(){if(el.review){el.review.hidden=true;el.review.replaceChildren();}}
 function setSelection(ids){
-  selected=closure(ids);persist();render();
+  const next=closure(ids);
+  explicit=new Set(ids);selected=next;closeReview();persist();render();
+}
+function removalRoots(excluded){
+  const gone=new Set(excluded);
+  return explicitCurrent().filter(root=>![...closure([root])].some(id=>gone.has(id)));
+}
+function node(tag,text,cls){
+  const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;
+}
+function reviewChange(title,initial,{editable=false}={}){
+  if(!el.review)return;
+  closeReview();el.review.hidden=false;
+  const snapshot=JSON.stringify(explicitCurrent());
+  let proposed=new Set(initial),additive=false;
+  const head=node('h3',title),help=node('p','Review this package selection before applying it. Installed settings and update preferences will not change.');
+  const list=node('div',null,'ea-review-list'),preview=node('div',null,'ea-review-preview');
+  const roots=()=>[...new Set([...(additive?explicitCurrent():[]),...proposed])];
+  function refresh(){
+    const next=closure(roots()),added=[...next].filter(id=>!selected.has(id)),removed=current().filter(id=>!next.has(id));
+    const required=[...next].filter(id=>!roots().includes(id));
+    preview.replaceChildren(node('p','Explicit choices: '+(labels(roots())||'None')),node('p','Automatically required: '+(labels(required)||'None')),node('p','Add: '+(labels(added)||'Nothing')),node('p','Remove: '+(labels(removed)||'Nothing')));
+  }
+  if(editable){
+    for(const id of initial){
+      const row=node('label',null,'ea-review-option'),c=node('input');c.type='checkbox';c.checked=true;
+      c.addEventListener('change',()=>{if(c.checked)proposed.add(id);else proposed.delete(id);refresh();});
+      row.append(c,node('span',byId(id)?.label||id));list.append(row);
+    }
+    const addRow=node('label',null,'ea-review-option'),c=node('input');c.type='checkbox';
+    c.addEventListener('change',()=>{additive=c.checked;refresh();});
+    addRow.append(c,node('span','Add to my current choices instead of replacing them'));list.append(addRow);
+  }
+  const actions=node('div',null,'ea-actions'),apply=node('button','Apply selection','button primary'),cancel=node('button','Cancel','button secondary');
+  apply.type=cancel.type='button';
+  apply.addEventListener('click',()=>{if(snapshot!==JSON.stringify(explicitCurrent())){closeReview();msg('Selection changed. Open the review again.',true);return;}setSelection(roots());msg('Selection updated; review the package summary.');});
+  cancel.addEventListener('click',()=>{closeReview();render();});
+  actions.append(apply,cancel);el.review.append(head,help,list,preview,actions);refresh();
+  el.review.scrollIntoView?.({block:'nearest'});
 }
 function toggle(id,checked){
-  const next=new Set(selected);
-  if(checked)next.add(id);
-  else{
-    next.delete(id);
-    let changed=true;
-    while(changed){
-      changed=false;
-      for(const candidate of [...next]){
-        const needs=byId(candidate)?.requiredFeatures||[];
-        if(needs.some(dep=>!next.has(dep))){next.delete(candidate);changed=true;}
-      }
-    }
-  }
-  setSelection([...next]);
+  if(checked){setSelection([...explicit,id]);return;}
+  const next=removalRoots([id]),dependents=rootsRequiring(id);
+  if(dependents.length){render();reviewChange('Remove '+byId(id).label+'? Also affects '+labels(dependents),next);}
+  else setSelection(next);
 }
+function normalized(value){return String(value||'').normalize('NFKC').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
+const stopWords=new Set(['a','an','the','to','for','my','i','me','of','with']);
+function matchesTerms(terms,query){
+  const q=normalized(query);if(!q)return true;
+  const hay=normalized(terms.join(' '));
+  if(hay.includes(q))return true;
+  const tokens=q.split(' ').filter(t=>!stopWords.has(t));
+  return tokens.length>0&&tokens.every(t=>hay.includes(t)||t.endsWith('s')&&hay.includes(t.slice(0,-1)));
+}
+const featureMatches=(f,q)=>matchesTerms(f.searchTerms||[f.id,f.label,f.description,f.section],q);
+const capabilityMatches=(c,q)=>!!normalized(q)&&matchesTerms([c.name,c.description,c.category,...(c.aliases||[]),...(c.settings||[])],q);
 function recipe(){
   return {schema:'sqol-custom-feature-recipe/v1',
     source:{repository:info.repository,version:info.version,ref:'qol-custom'},
     selectedFeatures:current(),
+    explicitFeatures:explicitCurrent(),
     updates:updateModes,
     unknownFeatures:importedUnknown};
 }
@@ -154,10 +213,15 @@ function parseInput(value){
   }else throw Error('Recipe does not include a feature selection.');
   if(items.length>500||items.some(v=>typeof v!=='string'))throw Error('Invalid feature list.');
   const known=items.filter(id=>byId(id));
-  importedUnknown=[...new Set(items.filter(id=>!byId(id)))];
+  const retained=Array.isArray(data.unknownFeatures)?data.unknownFeatures:Array.isArray(data.importedUnknown)?data.importedUnknown:[];
+  importedUnknown=[...new Set([...items,...retained.slice(0,500)].filter(id=>typeof id==='string'&&!byId(id)))];
   const updates=data.updates||data.updateModes;
   if(updates&&typeof updates==='object'&&['auto','manual','off'].includes(updates.default))
     updateModes={default:updates.default,overrides:typeof updates.overrides==='object'&&updates.overrides?updates.overrides:{}};
+  // Existing recipes listed the complete closure. Treat those as explicit to
+  // preserve selection; new recipes retain the actual choices separately.
+  if(Array.isArray(data.explicitFeatures)&&data.explicitFeatures.length<=500&&data.explicitFeatures.every(id=>typeof id==='string'&&items.includes(id)))
+    return [...new Set(data.explicitFeatures.filter(id=>byId(id)))];
   return known;
 }
 function importRecipe(input){
@@ -187,7 +251,7 @@ function render(){
     const matching=features.filter(f=>
       (activeCategory==='All'||f.section===activeCategory)&&
       (!onlySelected||selected.has(f.id))&&
-      (!searchValue||[f.label,f.description,f.section,f.id].join(' ').toLowerCase().includes(searchValue)));
+      featureMatches(f,searchValue));
     for(const f of matching){
       const label=document.createElement('label');
       label.className='ea-feature-row'+(selected.has(f.id)?' selected':'');
@@ -196,8 +260,13 @@ function render(){
       const body=document.createElement('span');body.className='ea-feature-body';
       const name=document.createElement('strong');name.textContent=f.label;
       const meta=document.createElement('small');
-      meta.textContent=f.section+(f.requiredFeatures?.length?' · Needs '+f.requiredFeatures.join(', '):'');
-      body.append(name,meta);
+      const state=explicit.has(f.id)?'Selected by you':selected.has(f.id)?'Required by '+labels(rootsRequiring(f.id)):'Not included';
+      meta.textContent=f.section+' · '+state;
+      const description=node('span',f.description,'ea-feature-description');
+      body.append(name,meta,description);
+      const match=searchValue&&f.details?.capabilities?.find(c=>capabilityMatches(c,searchValue));
+      if(match)body.append(node('small','Matches: '+match.name,'ea-feature-match'));
+      if(f.requiredFeatures?.length)body.append(node('small','Requires '+labels(f.requiredFeatures)));
       const details=document.createElement('button');
       details.type='button';details.className='ea-feature-info';
       details.textContent='Info';details.setAttribute('aria-label','More about '+f.label);
@@ -208,8 +277,9 @@ function render(){
     if(!matching.length){const p=document.createElement('p');p.className='lite-summary-note';p.textContent='No matching features. Try another category or search.';el.list.append(p);}
   }
   const count=current().length;
-  if(el.count)el.count.textContent=count+' of '+features.length+' features selected';
-  if(el.summary)el.summary.textContent=count+' selected '+(count===1?'feature':'features');
+  if(el.count)el.count.textContent=explicit.size+' chosen + '+automaticCurrent().length+' required = '+count+' of '+features.length+' included';
+  if(el.summary)el.summary.textContent=count+' included '+(count===1?'feature':'features');
+  renderOverview();
   if(el.buildStats && packageIndex){
     el.buildStats.replaceChildren();
     const inUse=packageIndex.features.filter(f=>selected.has(f.id));
@@ -227,18 +297,70 @@ function render(){
   }
   if(el.preview)el.preview.textContent=JSON.stringify(recipe(),null,2);
 }
+function appendSection(parent,title,value){
+  if(!value)return;const h=node('h4',title);parent.append(h,node('p',value));
+}
 function showDetails(f){
   if(!el.details)return;
-  el.details.hidden=false;
-  el.details.replaceChildren();
-  const head=document.createElement('h3');head.textContent=f.label;
-  const desc=document.createElement('p');desc.textContent=f.description;
-  const owned=packageIndex?.features.find(x=>x.id===f.id);
-  const context=document.createElement('p');context.textContent='Category: '+f.section+'. '+(owned?.settings.length?'Includes its own Settings panel. ':'')+(owned?.styles.length?'Includes its own styles. ':'')+(owned?.background.length?'Uses an extra background service. ':'');
-  const deps=document.createElement('p');deps.textContent=f.requiredFeatures.length?'Requires: '+f.requiredFeatures.map(id=>byId(id)?.label||id).join(', '):'No extra feature dependencies declared.';
-  const readiness=document.createElement('p');readiness.textContent=f.customBuildStatus==='validated'?'Custom build checks passed for this feature.':'Experimental: independent browser behavior has not been validated.';
-  const x=document.createElement('button');x.type='button';x.className='button secondary';x.textContent='Close';x.addEventListener('click',()=>{el.details.hidden=true;});
-  el.details.append(head,desc,context,deps,readiness,x);
+  el.details.hidden=false;el.details.replaceChildren();
+  const d=f.details||{},owned=packageIndex?.features.find(x=>x.id===f.id);
+  el.details.append(node('h3',f.label),node('p',f.description));
+  const state=explicit.has(f.id)?'Explicitly selected':selected.has(f.id)?'Automatically required by '+labels(rootsRequiring(f.id)):'Excluded';
+  appendSection(el.details,'Package status',state+' · Installed does not mean enabled in QoL Settings.');
+  if(selected.has(f.id)&&!explicit.has(f.id)){const b=node('button','Keep this module selected','button secondary');b.type='button';b.addEventListener('click',()=>{setSelection([...explicit,f.id]);showDetails(f);});el.details.append(b);}
+  const capabilityHeading=node('h4','Included functionality');el.details.append(capabilityHeading);
+  const list=node('ul',null,'ea-detail-capabilities');
+  for(const c of d.capabilities||[]){
+    const row=node('li'),name=node('strong',c.name);
+    if(capabilityMatches(c,searchValue))name.className='ea-feature-match';
+    row.append(name,node('p',c.description));
+    if(c.settings?.length)row.append(node('small','Settings search: '+c.settings.join(', ')));
+    if(c.platform||c.requires?.length)row.append(node('small',[c.platform,...(c.requires||[])].filter(Boolean).join(' · ')));
+    list.append(row);
+  }
+  el.details.append(list);
+  appendSection(el.details,'Useful for',d.examples?.length?d.examples.join(' · '):(d.capabilities||[]).map(c=>c.name).join(' · '));
+  appendSection(el.details,'Where it appears',d.where||f.section);
+  appendSection(el.details,'Feature Guide / Settings areas',(d.settingsSections||[]).join(' · '));
+  appendSection(el.details,'Settings search names',(d.settingsNames||[]).join(', '));
+  appendSection(el.details,'Required modules',f.requiredFeatures.length?f.requiredFeatures.map(id=>byId(id).label+' — '+(d.dependencyReasons?.[id]||'Declared package dependency.')).join(' · '):'No extra module dependency declared.');
+  const transitive=[...closure([f.id])].filter(id=>id!==f.id&&!f.requiredFeatures.includes(id));
+  appendSection(el.details,'Indirect dependencies',labels(transitive));
+  appendSection(el.details,'Optional related modules',labels(d.optionalRelated||[]));
+  appendSection(el.details,'Package assets',[owned?.settings.length?'Own Settings panel':null,owned?.styles.length?'Own styles':null,owned?.background.length?'Extra background service':null].filter(Boolean).join(' · ')||'Uses shared package infrastructure or existing controls.');
+  appendSection(el.details,'Compatibility','Chrome / Brave Custom (experimental). No Custom Firefox or Android APK is offered. '+((d.platformNotes||[]).length?'Source capability notes: '+d.platformNotes.join(' · '):'Module-specific browser verification is not established.'));
+  appendSection(el.details,'Native account requirements',d.nativeRequirements);
+  appendSection(el.details,'Limitations / readiness',(d.limitations||[]).join(' ')||'Independent browser behavior is not certified.');
+  if(d.guide?.path==='features.md'&&/^[a-z0-9-]+$/.test(d.guide.anchor)){
+    const a=node('a','Read the pinned Feature Guide section');a.href='https://github.com/'+info.repository+'/blob/'+info.commit+'/features.md#'+d.guide.anchor;a.target='_blank';a.rel='noopener noreferrer';
+    el.details.append(node('p','The source guide is an overview and may lag the version-matched registry.'),a);
+  }
+  const x=node('button','Close','button secondary');x.type='button';x.addEventListener('click',()=>{el.details.hidden=true;});const footer=node('div',null,'ea-actions');footer.append(x);el.details.append(footer);
+}
+function buildInformation(){
+  return {schema:'sqol-custom-build-information/v1',buildType:'custom-ea',sourceRevision:info.commit,extensionVersion:info.version,catalogueVersion:catalog.version,metadataSchema:catalog.metadata.schema,recipeSchema:'sqol-custom-feature-recipe/v1',explicitFeatureIds:explicitCurrent(),installedFeatureIds:current(),requiredFeatureIds:automaticCurrent(),packagePlatforms:catalog.metadata.packagePlatforms,browserStatus:catalog.metadata.browserStatus,liveRuntimeStatus:'Not available from the builder; installed features may be disabled, unavailable or suspended.'};
+}
+function renderOverview(){
+  if(!el.overview||!catalog)return;
+  const key=JSON.stringify(explicitCurrent());if(overviewKey===key)return;overviewKey=key;
+  const active=allFeatures().filter(f=>selected.has(f.id)),excluded=allFeatures().filter(f=>!selected.has(f.id));
+  const summary=node('p',explicit.size+' explicit choices, '+automaticCurrent().length+' required dependencies, '+excluded.length+' excluded modules.');
+  const wasOpen=!!el.overview.querySelector?.('details')?.open;
+  const details=node('details'),heading=node('summary','See included / excluded functionality');details.open=wasOpen;
+  const included=active.flatMap(f=>[f.label,...(f.details?.capabilities||[]).filter(c=>c.name!==f.label).map(c=>c.name)]);
+  details.append(heading);
+  appendSection(details,'Explicit modules',labels(explicitCurrent())||'None');
+  appendSection(details,'Required modules',automaticCurrent().map(id=>byId(id).label+' (required by '+labels(rootsRequiring(id))+')').join(' · ')||'None');
+  appendSection(details,'Included user-facing tools',[...new Set(included)].join(' · ')||'No optional modules.');
+  appendSection(details,'Excluded module selections',excluded.map(f=>f.label).join(' · ')||'None');
+  appendSection(details,'Shared core',catalog.metadata.sharedCore);
+  appendSection(details,'Feature Guide / Settings areas',[...new Set(active.flatMap(f=>f.details.settingsSections))].join(' · ')||'Shared Settings only');
+  appendSection(details,'Native requirements',[...new Set(active.map(f=>f.details.nativeRequirements))].join(' · '));
+  appendSection(details,'Platform and readiness','Chrome / Brave · experimental. Availability depends on native controls and account. Firefox / Android Custom not offered. All independently unverified combinations remain experimental.');
+  if(active.some(f=>f.customBuildStatus!=='validated'))appendSection(details,'Unverified selected modules',active.filter(f=>f.customBuildStatus!=='validated').map(f=>f.label).join(' · '));
+  const p=plannedFiles(current()),sizes=[...p.chosen].map(path=>treeSizes.get(path));
+  if(sizes.length&&sizes.every(Number.isSafeInteger))appendSection(details,'Source asset size (approx.)',(sizes.reduce((a,b)=>a+b,0)/1048576).toFixed(1)+' MiB before pruning / generated files; not a final ZIP size.');
+  el.overview.replaceChildren(summary,details);
 }
 async function load(){
   const response=await fetch('/lite/early-access/experimental-release.json',{cache:'no-store'});
@@ -257,10 +379,12 @@ async function load(){
   if(!Array.isArray(tree.tree)||tree.truncated||catalog.schema!=='sqol-custom-feature-catalog/v1'||
      sourceManifest.version!==info.version||catalog.version!==info.version||
      catalog.featureCount!==catalog.features.length||catalog.featureCount<100||
+     catalog.metadata?.schema!=='sqol-custom-feature-details/v1'||catalog.metadata.sourceVersion!==info.version||catalog.metadata.descriptionCount!==catalog.featureCount||
      packageIndex.schema!=='spicychat-qol-custom-package-assets/v1'||
      packageIndex.sourceVersion!==info.version||packageIndex.newFeaturesDefaultOff!==true||
      !Array.isArray(packageIndex.features))throw Error('Incomplete Custom feature/package catalog.');
   treeFiles=new Map(tree.tree.filter(x=>x.type==='blob'&&safe(x.path)&&/^[a-f0-9]{40}$/.test(x.sha)).map(x=>[x.path,x.sha]));
+  treeSizes=new Map(tree.tree.filter(x=>x.type==='blob'&&Number.isSafeInteger(x.size)).map(x=>[x.path,x.size]));
   const indexEntries=new Map();
   for(const entry of packageIndex.features){
     if(!entry||typeof entry.id!=='string'||indexEntries.has(entry.id)||
@@ -288,6 +412,7 @@ async function load(){
     const entry=indexEntries.get(f.id);
     if(seen.has(f.id)||!Array.isArray(f.runtimeScripts)||!Array.isArray(f.requiredFeatures))throw Error('Invalid feature contract: '+f.id);
     seen.add(f.id);
+    if(!f.description||!Array.isArray(f.searchTerms)||!f.searchTerms.length||!Array.isArray(f.details?.capabilities)||!f.details.capabilities.length)throw Error('Missing module details: '+f.id);
     for(const path of [...f.runtimeScripts,...(f.requiredHelpers||[]),...f.cssFiles,...(f.settingsScripts||[]),...(entry.settingsStyles||[]),...(f.backgroundFiles||[])]){
       if(!treeFiles.has(path))throw Error('Feature source missing: '+path);
     }
@@ -305,7 +430,7 @@ async function load(){
       if(stored)restored=parseInput(stored);
     }
   }catch(err){console.warn('[QoL Custom] Could not restore saved recipe',err);}
-  selected=closure(restored||[]);
+  explicit=new Set(restored||[]);selected=closure([...explicit]);
   persist();
   if(el.version)el.version.textContent='v'+info.version+' · '+allFeatures().length+' features';
   if(el.install)el.install.disabled=!window.showDirectoryPicker;
@@ -474,7 +599,8 @@ function manifestFor(active,plan){
 }
 function buildProfile(active){
   const data={id:'custom-ea',label:'QoL Custom — Experimental',generated:true,
-    bundles:currentBundles(),features:active};
+    bundles:currentBundles(),features:active,sourceRevision:info.commit,catalogueVersion:catalog.version,
+    recipeSchema:'sqol-custom-feature-recipe/v1',explicitFeatures:explicitCurrent(),requiredFeatures:automaticCurrent()};
   return T.encode('if(!window.__DSQ_TAB_GATE__?.paused){window.__DSQ_BUILD_PROFILE__=Object.freeze('+
     JSON.stringify(data)+');}\n');
 }
@@ -529,7 +655,7 @@ async function packageBuild(){
   files.set('background/feature-build-profile.js',backgroundProfile(selectedIds));
   const recipe={schema:'sqol-experimental-install/v1',channel:'group-ea',version:info.version,
     commit:info.commit,bundles:currentBundles(),features:selectedIds,
-    selectedFeatures:selectedIds,ownedFiles:[...files.keys(),'manifest.json',MARKER].sort()};
+    selectedFeatures:selectedIds,explicitFeatures:explicitCurrent(),requiredFeatures:automaticCurrent(),catalogueVersion:catalog.version,recipeSchema:'sqol-custom-feature-recipe/v1',ownedFiles:[...files.keys(),'manifest.json',MARKER].sort()};
   files.set(MARKER,T.encode(JSON.stringify(recipe,null,2)+'\n'));
   files.set('manifest.json',T.encode(JSON.stringify(manifest,null,2)+'\n'));
   return {files,recipe};
@@ -693,28 +819,24 @@ el.search?.addEventListener('input',e=>{searchValue=String(e.target.value||'').t
 el.onlySelected?.addEventListener('change',e=>{onlySelected=!!e.target.checked;render();});
 el.categoryAdd?.addEventListener('click',()=>{
   if(activeCategory==='All')return;
-  setSelection([...selected,...allFeatures().filter(f=>f.section===activeCategory).map(f=>f.id)]);
+  setSelection([...explicit,...allFeatures().filter(f=>f.section===activeCategory).map(f=>f.id)]);
 });
 el.categoryClear?.addEventListener('click',()=>{
   if(activeCategory==='All')return;
-  const excluded=new Set(allFeatures().filter(f=>f.section===activeCategory).map(f=>f.id));
-  const next=new Set([...selected].filter(id=>!excluded.has(id)));
-  let changed=true;
-  while(changed){
-    changed=false;
-    for(const id of [...next])
-      if((byId(id)?.requiredFeatures||[]).some(dep=>!next.has(dep))){
-        next.delete(id);changed=true;
-      }
-  }
-  setSelection([...next]);
-  msg('Cleared '+activeCategory+'. Tools that depended on removed features were also unselected.');
+  const excluded=allFeatures().filter(f=>f.section===activeCategory).map(f=>f.id);
+  reviewChange('Clear '+activeCategory+'? Dependent choices may also be removed.',removalRoots(excluded));
 });
-el.all?.addEventListener('click',()=>setSelection(allFeatures().map(f=>f.id)));
-el.none?.addEventListener('click',()=>{importedUnknown=[];setSelection([]);});
-el.recommended?.addEventListener('click',()=>setSelection(
-  allFeatures().filter(f=>['ooc','chat-search','chat-index','bot-blocking','language-filter','chat-organizer'].includes(f.id)).map(f=>f.id)
-));
+el.all?.addEventListener('click',()=>reviewChange('Select every optional module?',allFeatures().map(f=>f.id)));
+el.none?.addEventListener('click',()=>reviewChange('Remove all optional module choices?',[]));
+el.recommended?.addEventListener('click',()=>{
+  const key=el.preset?.value||'minimal-chat';
+  reviewChange(PRESETS[key]?.label||'Suggested selection',presetIds(key),{editable:true});
+});
+el.support?.addEventListener('click',()=>{
+  if(!catalog)return;
+  const json=JSON.stringify(buildInformation(),null,2)+'\n',blob=new Blob([json],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='spicychat-qol-custom-build-information.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+});
 el.export?.addEventListener('click',()=>{
   const blob=new Blob([JSON.stringify(recipe(),null,2)+'\n'],{type:'application/json'});
   const url=URL.createObjectURL(blob),a=document.createElement('a');
@@ -784,7 +906,10 @@ if(window.__DSQ_CUSTOM_FEATURE_TEST__){
     manifest:()=>manifestFor(current(),plannedFiles(current())),
     contentProfile:()=>D.decode(buildProfile(current())),
     backgroundProfile:()=>D.decode(backgroundProfile(current())),
-    recipe:()=>recipe()
+    recipe:()=>recipe(),
+    search:q=>allFeatures().filter(f=>featureMatches(f,q)).map(f=>f.id),
+    presetIds,requiredBy:rootsRequiring,removalRoots,restore:input=>setSelection(parseInput(input)),
+    buildInformation,packageBuild,zip
   });
 }
 })();

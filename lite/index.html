@@ -30,7 +30,7 @@
     <div class="container">
       <span class="eyebrow">QoL Custom · Early Access</span>
       <h1>Your QoL. Your features.</h1>
-      <p>Pick the features u actually want and download your own Custom build. Blocking, filters, chat tools, Memory Manager, creator tools, Open in Archive shortcuts, and more can be selected separately. v0.2.86 expands on-demand loading, adds optional Archive Community Themes and Character Token Optimizer, and improves Research Export responsiveness.</p>
+      <p>Pick the features u actually want and download your own Custom build. Blocking, filters, chat tools, Memory Manager, creator tools, Open in Archive shortcuts, and more can be selected separately. Descriptions and functionality are generated from the exact Custom source. Choose a goal-based starting point or search for the problem you want to solve.</p>
       <div class="hero-meta-row">
         <span>Source <strong data-features-version>Loading…</strong></span>
         <span>Browser <strong>Chrome / Brave</strong></span>
@@ -56,13 +56,19 @@
           <article class="lite-builder-panel" aria-label="Feature selection">
             <div class="ea-feature-toolbar">
               <label for="ea-feature-search" class="ea-search-label">Find a feature</label>
-              <input id="ea-feature-search" class="ea-feature-search" data-features-search type="search" placeholder="Search features, e.g. blocking, chat index, OOC…" autocomplete="off">
+              <input id="ea-feature-search" class="ea-feature-search" data-features-search type="search" placeholder="Search goals, e.g. restore a Persona, reduce lag…" autocomplete="off">
               <div class="ea-actions">
                 <button type="button" class="button secondary" data-features-none>Unselect all</button>
-                <button type="button" class="button secondary" data-features-recommended>Suggested starter features</button>
+                <label class="ea-preset-label">Suggested selections
+                  <select class="ea-feature-search" data-features-preset>
+                    <option value="minimal-chat">Minimal Chat</option><option value="discovery">Discovery &amp; Filtering</option><option value="organization">Organization</option><option value="continuity">Roleplay &amp; Continuity</option><option value="creator">Creator Tools</option><option value="research">Statistics &amp; Research</option><option value="performance">Performance</option>
+                  </select>
+                </label>
+                <button type="button" class="button secondary" data-features-recommended>Preview suggested selection</button>
                 <button type="button" class="button secondary" data-features-all>Select everything</button>
               </div>
             </div>
+            <section class="ea-feature-detail ea-selection-review" data-features-review hidden aria-live="polite"></section>
             <div class="ea-category-nav" data-features-categories aria-label="Feature categories"></div>
             <div class="ea-category-actions" data-features-category-actions hidden>
               <button type="button" class="button secondary" data-features-category-add>Add all from this category</button>
@@ -103,7 +109,8 @@
             <p class="lite-summary-note">The builder includes your selected tools and anything they need to work. Unselected feature-owned Settings panels, styles and supported optional services are left out.</p>
             <div class="ea-build-breakdown" aria-label="What your download includes">
               <strong>What’s included?</strong>
-              <div data-features-build-stats>Choose your features to see what’s included.</div>
+              <div data-features-overview>Choose your features to see the package contents.</div>
+              <details class="ea-technical-details"><summary>Technical asset counts</summary><div data-features-build-stats>Loading…</div></details>
               <p class="lite-summary-note">Some shared Settings and background code is still required. This is an experimental build, not a guaranteed minimal installation.</p>
             </div>
             <div class="ea-actions ea-actions-stacked">
@@ -113,6 +120,8 @@
             </div>
             <p class="ea-info" data-features-folder-name>No installation folder selected yet.</p>
             <p class="ea-status" data-features-status role="status" aria-live="polite">Loading Custom source…</p>
+            <p><button type="button" class="button secondary" data-features-support>Download build information for support</button></p>
+            <p class="lite-summary-note">Build information contains only package/source and selected module IDs, not chat content or native account state. <a href="/lite/changes.html">Custom builder changes</a>.</p>
             <p class="lite-summary-note">Folder updates need your permission. To activate an update, click <strong>Reload</strong> in your browser's extensions page.</p>
             <div class="ea-subtle-rule"></div>
             <p><a href="/lite/early-access/">Try the smaller Core + OOC test</a></p>

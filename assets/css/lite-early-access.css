@@ -89,3 +89,23 @@
 .ea-feature-search::placeholder{color:#aa9aa2;opacity:1}
 .ea-filter-button:focus-visible,.ea-actions .button:focus-visible,.ea-category-actions .button:focus-visible,.ea-feature-info:focus-visible,.ea-feature-search:focus-visible{outline:2px solid #ff94ae;outline-offset:3px}
 .ea-feature-row:focus-within{border-color:#ff94ae}
+
+/* Community survey: compact list descriptions, reviewable selections and package preview. */
+.ea-feature-row{align-items:flex-start}
+.ea-feature-description{font-size:.73rem;line-height:1.45;color:var(--text);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ea-feature-match{font-weight:700;color:var(--text)!important;text-decoration:underline;text-underline-offset:2px}
+.ea-preset-label{display:flex;flex:1 1 170px;flex-direction:column;gap:4px;font-size:.75rem;color:var(--text)}
+.ea-selection-review{margin:0 0 14px}
+.ea-review-list{display:flex;flex-wrap:wrap;gap:7px 14px}
+.ea-review-option{display:flex;gap:7px;align-items:flex-start;font-size:.78rem;color:var(--text)}
+.ea-review-option input{accent-color:var(--red);margin-top:4px}
+.ea-review-preview{margin-top:12px;overflow-wrap:anywhere}
+.ea-feature-detail h4,.ea-build-breakdown h4{font-size:.77rem;margin:12px 0 4px;color:var(--text)}
+.ea-detail-capabilities{padding-left:19px;margin:8px 0}
+.ea-detail-capabilities li{margin:8px 0}
+.ea-detail-capabilities small{display:block;color:var(--muted)}
+[data-features-overview]{font-size:.75rem;line-height:1.5;overflow-wrap:anywhere}
+[data-features-overview] summary,.ea-technical-details summary{cursor:pointer;color:var(--text);font-weight:600;margin:8px 0}
+[data-features-overview] p{margin:4px 0 8px;color:var(--muted)}
+.ea-technical-details{margin-top:10px}
+.ea-preset-label select:focus-visible,.ea-selection-review button:focus-visible,[data-features-support]:focus-visible{outline:2px solid #ff94ae;outline-offset:3px}

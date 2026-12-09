@@ -4,7 +4,7 @@
   "version": "0.3.20",
   "source": {
     "repository": "drachescript/spicychat-qol-extension",
-    "commit": "4e52664903b176b7541f19d17f8e022bfac53f32"
+    "commit": "faf785d893f92f7e08c7ae161f942cd34346a0e9"
   },
   "name": "SpicyChat QoL — Core + OOC (test)",
   "files": {

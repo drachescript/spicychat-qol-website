@@ -90,6 +90,13 @@ def main():
     assert catalog['version'] == release['version']
     assert catalog['featureCount'] >= 141
     assert catalog['featureCount'] == len(catalog['features'])
+    assert catalog['metadata']['sourceVersion'] == release['version']
+    assert catalog['metadata']['descriptionCount'] == catalog['featureCount']
+    assert catalog['metadata']['packagePlatforms'] == ['Chrome', 'Brave']
+    assert all(f['description'] and f['searchTerms'] and f['details']['capabilities'] for f in catalog['features'])
+    assert 'persona-organizer' in next(f['requiredFeatures'] for f in catalog['features'] if f['id']=='persona-full-backup')
+    assert 'bot-organizer' in next(f['requiredFeatures'] for f in catalog['features'] if f['id']=='mobile-bot-organizer')
+    assert 'personas' in next(f['requiredFeatures'] for f in catalog['features'] if f['id']=='persona-organizer')
     assert 'archive-blocking-presets' in {f['id'] for f in catalog['features']}
     assert 'report-link-collector' in {f['id'] for f in catalog['features']}, 'Missing independent v0.2.92 feature'
     assert 'background/features/background-lorebook-import.js' in next(f['backgroundFiles'] for f in catalog['features'] if f['id'] == 'lorebook-backup'), 'v0.3 Lorebook import ownership missing'

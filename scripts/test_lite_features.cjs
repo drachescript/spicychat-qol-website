@@ -14,9 +14,25 @@ const release=fs.readFileSync(path.join(root,"lite/early-access/experimental-rel
 const data=JSON.parse(release);
 const test={};
 const state=new Map();
+// Local DOM simulation for selector interaction, not a browser installation.
+class ElementFixture{
+  constructor(tag){this.tagName=tag;this.children=[];this.events={};this.dataset={};this.hidden=false;this.value="";this.classList={toggle:()=>{}};this._text="";}
+  append(...args){this.children.push(...args)} appendChild(x){this.append(x);return x}
+  replaceChildren(...args){this.children=[...args];this._text=""}
+  remove(){} addEventListener(type,fn){this.events[type]=fn} setAttribute(){} scrollIntoView(){}
+  querySelector(q){return this.children.find(c=>c.tagName===q)||null}
+  set textContent(s){this._text=String(s);this.children=[]}
+  get textContent(){return this._text+this.children.map(c=>c.textContent||"").join(" ")}
+  get nodes(){return [this,...this.children.flatMap(c=>c.nodes||[])]}
+  fire(type,extra={}){return this.events[type]?.({target:this,preventDefault(){},stopPropagation(){},...extra})}
+}
+const selectors=new Map();
+const documentFixture={querySelector:q=>{if(!selectors.has(q))selectors.set(q,new ElementFixture(q));return selectors.get(q)},createElement:t=>new ElementFixture(t),body:new ElementFixture("body")};
+const pick=k=>selectors.get("[data-features-"+k+"]");
+const button=(p,txt)=>p.nodes.find(n=>n.tagName==="button"&&n.textContent===txt);
 const context={
   window:{__DSQ_CUSTOM_FEATURE_TEST__:test},
-  document:{querySelector:()=>null},
+  document:documentFixture,
   location:{hash:"",origin:"https://spicychatqol.drache.uk",pathname:"/lite/",search:""},
   history:{replaceState(){}},
   localStorage:{getItem:k=>state.get(k)||null,setItem:(k,v)=>state.set(k,v),removeItem:k=>state.delete(k)},
@@ -32,6 +48,8 @@ vm.runInNewContext(code,context,{filename:"lite-features.js",timeout:10000});
 
 (async()=>{
   await test.ready;
+  assert.equal(test.selected().length,0);
+  assert.equal(pick('list').children.length,test.count());
   assert(test.count()>=141,"Expected v0.3.20 individually named feature contracts");
   assert(test.sections().includes("Blocking"));
   assert(test.sections().includes("Filtering"));
@@ -739,5 +757,60 @@ vm.runInNewContext(code,context,{filename:"lite-features.js",timeout:10000});
   test.choose([]);
   assert(!test.manifest().content_scripts.some(cs=>(cs.js||[]).includes("shared/persona-rules.js")));
   console.log("PASS: v0.3.20 shared Stats, optional action handlers, Persona rules and SCT lookup page");
+  // Survey regression: descriptions, search goals, explicit selection and verified dependency closure.
+  const goals={"restore a Persona":"persona-full-backup","automatic Persona selection":"personas","generation details":"generation-metadata","hide bots I already played":"opened-chats","organize conversations":"chat-organizer","reduce lag":"performance-mode","back up Lorebooks":"lorebook-backup","automatic voice playback":"auto-voice","preserve story continuity":"context-keeper"};
+  for(const [query,id] of Object.entries(goals))assert(test.search(query).includes(id),'Goal search missing '+id+': '+query);
+  test.choose(["persona-full-backup"]);
+  assert(test.recipe().selectedFeatures.includes("persona-organizer"));
+  assert(test.recipe().selectedFeatures.includes("personas"),"Rendered Persona and avatar background owner must be included");
+  assert.deepEqual([...test.recipe().explicitFeatures],["persona-full-backup"]);
+  assert.deepEqual([...test.requiredBy("persona-organizer")],["persona-full-backup"]);
+  assert.equal(test.removalRoots(["persona-organizer"]).length,0);
+  assert(test.plan().chosen.has("content/persona-organizer.js"));
+  assert(test.manifest().web_accessible_resources.some(r=>r.resources.includes("content/persona-full-backup.js")));
+  assert(test.manifest().web_accessible_resources.some(r=>r.resources.includes("content/persona-organizer.js")));
+  const saved=JSON.stringify(test.recipe());test.choose([]);test.restore(saved);
+  assert.deepEqual([...test.recipe().explicitFeatures],["persona-full-backup"]);
+  test.restore(JSON.stringify({selectedFeatures:["persona-full-backup"]}));
+  assert(test.recipe().selectedFeatures.includes("persona-organizer"));
+  assert(test.buildInformation().requiredFeatureIds.includes("persona-organizer"));
+  assert(test.buildInformation().requiredFeatureIds.includes("personas"));
+  for(const preset of ["minimal-chat","discovery","organization","continuity","creator","research","performance"])assert(test.presetIds(preset).length>0);
+  if(typeof process!=="undefined"&&process.env.DSQ_TEST_FULL_PACKAGE==="1"){
+    const built=await test.packageBuild();
+    assert(built.files.has("content/persona-full-backup.js"));
+    assert(built.files.has("content/persona-organizer.js"));
+    assert(built.files.has("content/styles/persona-manager.css"));
+    assert(built.files.has("content/personas.js"));
+    assert(built.files.has("shared/persona-rules.js"));
+    assert(built.recipe.requiredFeatures.includes("personas"));
+    assert(built.recipe.requiredFeatures.includes("persona-organizer"));
+    const archive=test.zip(built.files);
+    assert(archive.size>0,"Generated Persona Backup package is empty");
+    console.log("PASS: generated hash-verified Persona Backup ZIP ("+built.files.size+" files)");
+  }
+  test.choose(["mobile-bot-organizer"]);
+  assert(test.recipe().selectedFeatures.includes("bot-organizer"));
+  assert(test.plan().chosen.has("content/bot-organizer.js"));
+  test.choose([]);
+  assert.equal(test.recipe().selectedFeatures.length,0);
+  pick('search').value='restore a Persona';pick('search').fire('input');
+  const row=pick('list').children.find(n=>n.textContent.includes('Persona Full Backup'));
+  assert(row,'Goal search row not rendered');button(row,'Info').fire('click');
+  assert(pick('details').textContent.includes('live editor reader'));
+  button(pick('details'),'Close').fire('click');assert(pick('details').hidden);
+  test.choose(['persona-full-backup']);
+  pick('list').fire('change',{target:{dataset:{feature:'persona-organizer'},checked:false}});
+  assert(!pick('review').hidden&&pick('review').textContent.includes('Persona Full Backup'));
+  button(pick('review'),'Cancel').fire('click');assert(test.selected().includes('persona-full-backup'));
+  pick('list').fire('change',{target:{dataset:{feature:'persona-organizer'},checked:false}});
+  button(pick('review'),'Apply selection').fire('click');assert.equal(test.selected().length,0);
+  pick('preset').value='organization';pick('recommended').fire('click');
+  assert(pick('review').nodes.filter(n=>n.tagName==='input').length>=6);
+  assert.equal(test.selected().length,0);
+  button(pick('review'),'Apply selection').fire('click');assert(test.selected().includes('persona-full-backup'));
+  test.choose([]);
+  console.log("PASS: selector DOM simulation, review cancellation and confirmation, editable preset");
+  console.log("PASS: survey metadata search, dependency closure, recipe migration, goal presets and build provenance");
   console.log("Verified v"+data.version+" with "+test.count()+" real feature contracts");
 })().catch(err=>{console.error(err);process.exitCode=1;});
