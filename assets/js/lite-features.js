@@ -12,7 +12,7 @@ const EXCLUDED=new Set(['.gitignore','README.md','SECURITY.md','PERMISSIONS.md',
 const SRC_DIRS=new Set(['content','background','settings','shared','popup','icons']);
 const SOURCE_FILES=new Set(['background.js','background-entry.js','options.js','options.html',
   'options.css','options-overhaul.css','popup.html','popup.js','content.css',
-  'platform-capabilities.css','your-stats.html','your-stats.css','your-stats.js','CHANGELOG.md','LICENSE','THIRD-PARTY-NOTICES.md']);
+  'platform-capabilities.css','your-stats.html','your-stats.css','your-stats.js','sct-lookup.html','sct-lookup.css','sct-lookup.js','CHANGELOG-LEGACY.md','CHANGELOG.md','LICENSE','THIRD-PARTY-NOTICES.md']);
 const el={
   list:document.querySelector('[data-features-list]'),
   status:document.querySelector('[data-features-status]'),
@@ -53,6 +53,7 @@ const SAFE_BACKGROUND_OWNERS=Object.freeze({
   'background/features/background-research-memory-export.js':'bulk-chat-research',
   'background/features/background-lorebook-import.js':'lorebook-backup'
 });
+const STATS_ACTION_FILES=Object.freeze(['shared/your-stats-actions.js','background/features/background-stats-actions.js']);
 const CONDITIONAL_BACKGROUND_OWNERS=Object.freeze({
   'background/features/background-community-themes.js':'archive-community-themes',
   'background/features/background-blocking-presets.js':'archive-blocking-presets',
@@ -366,9 +367,9 @@ function pruneSafeBackground(source,active){
   // The SCT gate is shared: runtime-message, alarm and storage routing call it even in minimal builds.
   // Keep the gate, but omit the opt-in factory when Creator Tools is not selected.
   const sharedGate='background/sct-inspector-gate.js';
-  if(calls.length!==conditionalFiles.length+4)throw Error('Background worker import layout has changed.');
+  if(calls.length!==conditionalFiles.length+6)throw Error('Background worker import layout has changed.');
   const paths=call=>[...call[1].matchAll(/(["'])([^"']+\.js)\1/g)].map(m=>m[2]);
-  const middle=calls.slice(1,-2);
+  const middle=calls.slice(1,-4);
   const gates=middle.filter(call=>paths(call).includes(sharedGate));
   if(gates.length!==1||gates[0][0]!=='importScripts("'+sharedGate+'");'||
      middle.indexOf(gates[0])!==middle.length-2||
@@ -380,8 +381,8 @@ function pruneSafeBackground(source,active){
      initial[1]!=='background/feature-build-profile.js'||
      !initial.includes('background.js'))
     throw Error('Background setup script order changed.');
-  const stats=paths(calls.at(-2));
-  const expectedStats=['shared/your-stats-details.js','shared/your-stats-storage.js','shared/your-stats-research-import.js','shared/your-stats-scan.js','background/features/background-idle-scan.js','shared/your-stats-actions.js','background/features/background-stats-actions.js'];
+  const stats=paths(calls.at(-4));
+  const expectedStats=['shared/your-stats-details.js','shared/your-stats-storage.js','shared/your-stats-research-import.js','shared/your-stats-scan.js','background/features/background-idle-scan.js'];
   if(JSON.stringify(stats)!==JSON.stringify(expectedStats))throw Error('Shared Your Stats background imports changed.');
   if(events[0]!=='background/events/runtime-messages.js'||
      events.at(-1)!=='background/background-events.js'||
@@ -404,6 +405,10 @@ function pruneSafeBackground(source,active){
       throw Error('Unrecognized conditional background service: '+file);
     if(!enabled.has(owner))pruned=pruned.replace(statement,'');
   }
+  const statsActionStatement='if (dsqBackgroundHasFeature("daily-message-limit")) importScripts('+STATS_ACTION_FILES.map(p=>JSON.stringify(p)).join(', ')+');';
+  if(JSON.stringify(paths(calls.at(-3)))!==JSON.stringify(STATS_ACTION_FILES)||pruned.split(statsActionStatement).length!==2)throw Error('Stats action import layout changed.');
+  if(JSON.stringify(paths(calls.at(-2)))!==JSON.stringify(['background/features/background-opened-lifecycle.js']))throw Error('Opened lifecycle import layout changed.');
+  if(!enabled.has('daily-message-limit'))pruned=pruned.replace(statsActionStatement,'');
   return pruned;
 }
 
@@ -429,11 +434,12 @@ function plannedFiles(active){
        path.startsWith('scripts/')||path.startsWith('custom/'))continue;
     const parts=path.split('/');
     if(path==='manifest.json'||path===MARKER)continue;
-    if(parts.length===1){if(SOURCE_FILES.has(path))chosen.add(path);continue;}
+    if(parts.length===1){if(SOURCE_FILES.has(path)&&(!path.startsWith('sct-lookup.')||activeIds.has('card-workflow')))chosen.add(path);continue;}
     if(!SRC_DIRS.has(parts[0]))continue;
     if(path.endsWith('.py')||path.endsWith('.zip')||path.endsWith('.md'))continue;
     if(parts[0]==='settings' && allSettings.has(path) && !selectedSettings.has(path))continue;
     if(parts[0]==='settings' && allSettingsStyles.has(path) && !selectedSettingsStyles.has(path))continue;
+    if(STATS_ACTION_FILES.includes(path)&&!activeIds.has('daily-message-limit'))continue;
     const backgroundOwner=SAFE_BACKGROUND_OWNERS[path]||CONDITIONAL_BACKGROUND_OWNERS[path];
     if(backgroundOwner&&!activeIds.has(backgroundOwner))continue;
     if(parts[0]==='content'){

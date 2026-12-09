@@ -1,17 +1,17 @@
 {
   "schema": "sqol-lite-early-access/v1",
   "channel": "core-ooc-ea",
-  "version": "0.3.12",
+  "version": "0.3.20",
   "source": {
     "repository": "drachescript/spicychat-qol-extension",
-    "commit": "1671b6050125f31ddc185454e3604babca4cdb40"
+    "commit": "4e52664903b176b7541f19d17f8e022bfac53f32"
   },
   "name": "SpicyChat QoL — Core + OOC (test)",
   "files": {
-    "content/core-settings-defaults.js": "f7fa302206a4191cd14d0ba5e2d48d01266c4589",
+    "content/core-settings-defaults.js": "8d6ecc64dc373be8941a4aad24c0c40cc835595d",
     "custom/ooc-runtime-core.js": "5e3e626f3740262e2f6c8f574ee639dc8990e0dc",
-    "content/ooc.js": "1ba535f81d7f399e4b96a3bca3327cd80d55f983",
-    "content/ooc-composer.js": "34edc8c75553080498c86062a0d2a0586fe09921",
+    "content/ooc.js": "4ec0118b77187a5d48752faebb4411e574a6e8da",
+    "content/ooc-composer.js": "9cfd5d0d12d9e9f3a6014107994943ce39612969",
     "content/styles/ooc.css": "01345416cd9200e77fd44aa30e55978fbfc92fd0",
     "custom/ooc-options.html": "cd27e701cf9779b7b13a60102539ca6eca583270",
     "custom/ooc-options.css": "d1a25830f865648ff02ec0651e2373e413871fda",

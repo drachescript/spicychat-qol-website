@@ -32,7 +32,7 @@ vm.runInNewContext(code,context,{filename:"lite-features.js",timeout:10000});
 
 (async()=>{
   await test.ready;
-  assert(test.count()>=141,"Expected v0.3.12 individually named feature contracts");
+  assert(test.count()>=141,"Expected v0.3.20 individually named feature contracts");
   assert(test.sections().includes("Blocking"));
   assert(test.sections().includes("Filtering"));
   test.choose(["bot-blocking"]);
@@ -718,12 +718,26 @@ vm.runInNewContext(code,context,{filename:"lite-features.js",timeout:10000});
   // v0.3.12 shared dashboard and explicit optional feature ownership.
   test.choose([]);
   const statsPlan=test.plan(),statsManifest=test.manifest();
-  for(const file of ["your-stats.html","your-stats.css","your-stats.js","content/your-stats-native.js","shared/protected-conversations.js","shared/your-stats-storage.js","background/features/background-idle-scan.js","background/features/background-stats-actions.js"])
+  for(const file of ["your-stats.html","your-stats.css","your-stats.js","content/your-stats-native.js","shared/protected-conversations.js","shared/your-stats-storage.js","background/features/background-idle-scan.js"])
     assert(statsPlan.chosen.has(file),"Missing shared Stats asset: "+file);
   assert(statsManifest.web_accessible_resources.some(row=>(row.resources||[]).includes("your-stats.html")));
-  assert(test.pruneBackground(originalWorker).includes("background/features/background-stats-actions.js"));
+  for(const file of ["shared/your-stats-actions.js","background/features/background-stats-actions.js"]){
+    assert(!statsPlan.chosen.has(file),"Unselected Stats action file: "+file);
+    assert(!test.pruneBackground(originalWorker).includes(file));
+  }
   assert(!test.pruneBackground(originalWorker).includes("background/features/background-sct-inspector.js"));
   assert.equal(test.recipe().selectedFeatures.length,0);
-  console.log("PASS: v0.3.12 shared Stats imports and zero-selection package");
+  assert(statsPlan.chosen.has("background/features/background-opened-lifecycle.js"));
+  for(const p of ["sct-lookup.html","sct-lookup.css","sct-lookup.js"])assert(!statsPlan.chosen.has(p));
+  test.choose(["daily-message-limit"]);
+  for(const file of ["shared/your-stats-actions.js","background/features/background-stats-actions.js"]){assert(test.plan().chosen.has(file));assert(test.pruneBackground(originalWorker).includes(file));}
+  test.choose(["card-workflow"]);
+  for(const p of ["sct-lookup.html","sct-lookup.css","sct-lookup.js"])assert(test.plan().chosen.has(p));
+  test.choose(["personas"]);
+  assert(test.plan().chosen.has("shared/persona-rules.js"));
+  assert(test.manifest().content_scripts.some(cs=>(cs.js||[]).includes("shared/persona-rules.js")));
+  test.choose([]);
+  assert(!test.manifest().content_scripts.some(cs=>(cs.js||[]).includes("shared/persona-rules.js")));
+  console.log("PASS: v0.3.20 shared Stats, optional action handlers, Persona rules and SCT lookup page");
   console.log("Verified v"+data.version+" with "+test.count()+" real feature contracts");
 })().catch(err=>{console.error(err);process.exitCode=1;});

@@ -1,10 +1,10 @@
 {
   "schema": "sqol-experimental-modules/v1",
-  "version": "0.3.12",
+  "version": "0.3.20",
   "repository": "drachescript/spicychat-qol-extension",
-  "commit": "1671b6050125f31ddc185454e3604babca4cdb40",
-  "tree": "bf514523082b8c5d37906802741ae37830ca200c",
+  "commit": "4e52664903b176b7541f19d17f8e022bfac53f32",
+  "tree": "2f6cfd16402442e9a53729189fcd13ae9114f1d4",
   "browser": "chrome",
   "status": "experimental-unvalidated",
-  "warning": "Custom Lite v0.3.12 remains experimental. 141 selectable features, all OFF by default. Includes updated sidebar and chat controls, protected conversations, Your Stats and generation tracking, research and Lorebook export recovery, Android retained-tab improvements, private reviews, optional SCT resource shortcuts and Quick Bot Preview. New controls stay with their existing feature owners; Your Stats is a shared dashboard with opt-in scanning. Existing Custom recipes and saved data are preserved. Independent browser feature combinations still require testing. Automated publishing remains disabled."
+  "warning": "Custom Lite v0.3.20 remains experimental. 141 selectable features, all OFF by default. Includes upstream performance and reliability improvements, automatic Persona assignment, Continue Queue, automatic images, chat folder safeguards and improved generation evidence recovery. Daily Message Limit now owns its optional Stats action handlers. Existing Custom recipes and saved data are preserved. Independent browser feature combinations still require testing. Automated publishing remains disabled."
 }

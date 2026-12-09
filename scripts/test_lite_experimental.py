@@ -44,7 +44,7 @@ def main():
     release = json.loads(RELEASE.read_text(encoding='utf-8'))
     assert release['schema'] == 'sqol-experimental-modules/v1'
     assert release['status'] == 'experimental-unvalidated'
-    assert release['version'] == '0.3.12'
+    assert release['version'] == '0.3.20'
     assert release['repository'] == 'drachescript/spicychat-qol-extension'
     assert len(release['commit']) == len(release['tree']) == 40
     assert SCRIPT.is_file() and PAGE.is_file()
@@ -259,6 +259,18 @@ def main():
         'chat-topbar': ['hideChatPlayingAsPersona'],
         'card-workflow': ['showQuickBotPreview', 'showSctOwnedActions', 'showSctReferenceActions', 'enablePrivateReviews', 'scCreatorsCompatibility'],
         'rulebook-public-qol': ['saveRulebooksEnabled', 'rulebookTrackHistory'],
+    }.items():
+        assert set(keys) <= set(owned[fid]['settingKeys']), fid
+    assert {'shared/persona-rules.js', 'sct-lookup.html', 'sct-lookup.css', 'sct-lookup.js',
+            'background/features/background-opened-lifecycle.js', 'shared/your-stats-actions.js'} <= sources
+    assert 'shared/persona-rules.js' in owned['personas']['requiredHelpers']
+    assert {'shared/your-stats-actions.js', 'background/features/background-stats-actions.js'} <= set(owned['daily-message-limit']['backgroundFiles'])
+    for fid, keys in {
+        'personas': ['enableAutoPersonaAssignment', 'autoPersonaRules', 'rememberLastPersonaPerBot'],
+        'composer-control': ['enableContinueQueue'],
+        'auto-images': ['showAutoImageInlineButton', 'autoImageEveryReply'],
+        'card-workflow': ['showSctAssociationLookup'],
+        'reply-instructions': ['enableConversationStyleProfiles', 'enableStoryDashboard'],
     }.items():
         assert set(keys) <= set(owned[fid]['settingKeys']), fid
     assert 'background-entry.js' in sources
