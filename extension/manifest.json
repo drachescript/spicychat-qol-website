@@ -4,9 +4,9 @@
   "sourceRepo": "https://github.com/drachescript/spicychat-qol-extension",
   "stable": {
     "available": true,
-    "version": "0.3.23",
-    "tagName": "v0.3.23",
-    "releaseUrl": "https://github.com/drachescript/spicychat-qol-extension/releases/tag/v0.3.23",
+    "version": "0.3.24",
+    "tagName": "v0.3.24",
+    "releaseUrl": "https://github.com/drachescript/spicychat-qol-extension/releases/tag/v0.3.24",
     "chromeStoreUrl": "https://chromewebstore.google.com/detail/dragonscript-spicychat-qo/jdbhnaohfjnmkfpfddnjilmpaemkmabh",
     "firefoxStoreUrl": "https://addons.mozilla.org/en-US/firefox/addon/dragonscript-spicychat-qol-dev/"
   },
