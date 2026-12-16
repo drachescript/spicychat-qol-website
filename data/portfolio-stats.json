@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T10:08:10Z",
+  "updatedAt": "2026-12-16T05:59:23Z",
   "chrome": {
     "users": 27,
     "status": "cached",
@@ -11,7 +11,7 @@
     }
   },
   "firefox": {
-    "users": 73,
+    "users": 74,
     "status": "cached",
     "source": "https://addons.mozilla.org/en-US/firefox/addon/dragonscript-spicychat-qol-dev/",
     "metric": "average daily users / public listing user count"
@@ -276,6 +276,11 @@
       "date": "2026-12-15",
       "chromeUsers": 27,
       "firefoxUsers": 73
+    },
+    {
+      "date": "2026-12-16",
+      "chromeUsers": 27,
+      "firefoxUsers": 74
     }
   ]
 }
