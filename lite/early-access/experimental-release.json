@@ -1,10 +1,10 @@
 {
   "schema": "sqol-experimental-modules/v1",
-  "version": "0.3.20",
+  "version": "0.3.29",
   "repository": "drachescript/spicychat-qol-extension",
-  "commit": "faf785d893f92f7e08c7ae161f942cd34346a0e9",
-  "tree": "8580863faec76441d2fc1165663555ebe732a144",
+  "commit": "3e992608775ba32b92bd67f51522eb82ea917d7a",
+  "tree": "f052ba4a0b2cb0911066996574b39122275d5de4",
   "browser": "chrome",
   "status": "experimental-unvalidated",
-  "warning": "Custom Lite v0.3.20: version-matched feature explanations, capability search, goal presets, dependency review and package preview. 141 selectable features, all unselected by default. Persona Backup now includes the Organizer reader and its Personas background-message dependency; the narrow-screen organizer includes its required toolbar. Existing recipes, settings and update preferences are preserved. Chrome/Brave experimental only; browser behavior remains unverified."
+  "warning": "Custom Lite v0.3.29: 141 selectable modules, all unselected by default. Updated feature metadata and search; independently packaged Persona Backup and Organizer share a native reader. Favorites collections, Lorebook entry folders, new export recovery, Research Export queues, context meter and performance improvements. Existing recipes, settings and update preferences are preserved. Chrome/Brave experimental only; browser behavior remains unverified."
 }

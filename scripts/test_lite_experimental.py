@@ -44,7 +44,7 @@ def main():
     release = json.loads(RELEASE.read_text(encoding='utf-8'))
     assert release['schema'] == 'sqol-experimental-modules/v1'
     assert release['status'] == 'experimental-unvalidated'
-    assert release['version'] == '0.3.20'
+    assert release['version'] == '0.3.29'
     assert release['repository'] == 'drachescript/spicychat-qol-extension'
     assert len(release['commit']) == len(release['tree']) == 40
     assert SCRIPT.is_file() and PAGE.is_file()
@@ -94,9 +94,11 @@ def main():
     assert catalog['metadata']['descriptionCount'] == catalog['featureCount']
     assert catalog['metadata']['packagePlatforms'] == ['Chrome', 'Brave']
     assert all(f['description'] and f['searchTerms'] and f['details']['capabilities'] for f in catalog['features'])
-    assert 'persona-organizer' in next(f['requiredFeatures'] for f in catalog['features'] if f['id']=='persona-full-backup')
+    assert not next(f['requiredFeatures'] for f in catalog['features'] if f['id']=='persona-full-backup')
+    assert 'content/persona-reader.js' in next(f['requiredHelpers'] for f in catalog['features'] if f['id']=='persona-full-backup')
     assert 'bot-organizer' in next(f['requiredFeatures'] for f in catalog['features'] if f['id']=='mobile-bot-organizer')
-    assert 'personas' in next(f['requiredFeatures'] for f in catalog['features'] if f['id']=='persona-organizer')
+    assert not next(f['requiredFeatures'] for f in catalog['features'] if f['id']=='persona-organizer')
+    assert 'content/persona-reader.js' in next(f['requiredHelpers'] for f in catalog['features'] if f['id']=='persona-organizer')
     assert 'archive-blocking-presets' in {f['id'] for f in catalog['features']}
     assert 'report-link-collector' in {f['id'] for f in catalog['features']}, 'Missing independent v0.2.92 feature'
     assert 'background/features/background-lorebook-import.js' in next(f['backgroundFiles'] for f in catalog['features'] if f['id'] == 'lorebook-backup'), 'v0.3 Lorebook import ownership missing'
