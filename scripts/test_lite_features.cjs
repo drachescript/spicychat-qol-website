@@ -779,7 +779,10 @@ vm.runInNewContext(code,context,{filename:"lite-features.js",timeout:10000});
     assert(built.files.has("content/persona-reader.js"));
     assert(!built.files.has("content/persona-organizer.js"));
     assert(!built.files.has("content/personas.js"));
-    assert(!built.files.has("shared/persona-rules.js"));
+    // Shared Settings still imports this helper; it must not be injected into chat pages.
+    assert(built.files.has("shared/persona-rules.js"));
+    const builtManifest=JSON.parse(new TextDecoder().decode(built.files.get("manifest.json")));
+    assert(!builtManifest.content_scripts.some(cs=>(cs.js||[]).includes("shared/persona-rules.js")));
     assert.equal(built.recipe.requiredFeatures.length,0);
     const archive=test.zip(built.files);
     assert(archive.size>0,"Generated Persona Backup package is empty");
